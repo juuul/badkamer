@@ -1,6 +1,6 @@
 # Badkamer 3D
 
-Interactieve 3D-plattegrond van de badkamer (2,58 × 4,77 m) met drie indelingen: A, B en C.
+Interactieve 3D-plattegrond van de badkamer (2,58 × 4,77 m) met vier indelingen: A, B, C en D. Live op juliaan.eu/badkamer/.
 
 Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt van een CDN geladen.
 
@@ -14,6 +14,9 @@ Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt v
 
 - **A**: bad dwars onder het raam, wasmachine met droger erop in de hoek, douche met deur naast het toilet.
 - **B**: bad midden onder het raam met gemetselde plankjes, inloopdouche, wasmachine en droger naast elkaar.
-- **C**: bad langs de oostwand, inloopdouche onder het raam, glazen wand tussen bad en wasmachine.
+- **C**: bad langs de oostwand, inloopdouche in de westhoek, glazen wand tussen bad en wasmachine.
+- **D**: zoals C, maar bad en douche omgewisseld.
+
+`badkamer.skp` bevat alle vier de indelingen naast elkaar (C, B, A, D).
 
 Maten zijn afgeleid van de plattegrond en dus bij benadering.
