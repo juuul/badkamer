@@ -1,6 +1,6 @@
 # Badkamer 3D
 
-Interactieve 3D-plattegrond van de badkamer (2,58 × 4,77 m) met vier indelingen: A, B, C en D. Live op juliaan.eu/badkamer/.
+Interactieve 3D-plattegrond van de badkamer (2,58 × 4,77 m) met negen indelingen (A, B, C1–C4, D, E, F). Live op juliaan.eu/badkamer/.
 
 Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt van een CDN geladen.
 
@@ -8,15 +8,20 @@ Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt v
 
 - Slepen: draaien. Knijpen of scrollen: zoomen.
 - Tik op een meubel voor de maten.
-- Knoppen: indeling (A, B, C), weergave (3D, Boven, Ingang), muurhoogte, wc-muurtje, deur, namen, maten en plafond.
+- Knoppen: indeling (A t/m F), weergave (3D, Boven, Ingang), muurhoogte, wc-muurtje, deur, namen, maten en plafond.
 
 ## Indelingen
 
-- **A**: bad midden onder het raam met gemetselde plankjes, inloopdouche, wasmachine en droger naast elkaar.
-- **B**: zoals D, maar bad en douche omgewisseld.
-- **C**: bad dwars onder het raam, wasmachine met droger erop in de hoek, douche met deur naast het toilet.
-- **D**: bad langs de oostwand, inloopdouche in de westhoek, glazen wand tussen bad en wasmachine.
+- **A**: bad midden onder het raam met marmeren plankjes, inloopdouche, wasmachine en droger naast elkaar.
+- **B**: zoals E, maar bad en douche omgewisseld (inloopdouche in de oosthoek onder het raam).
+- **C1**: zoals B, dichte douche van 0,94 m met schuifdeur.
+- **C2**: zoals B, glazen douche met draaideur.
+- **C3**: zoals C2, pendeldeur aan de oostmuur en stabilisatiestang.
+- **C4**: zoals C3, stenen muurtje in de hoek met de deur eraan.
+- **D**: natte zone, bad en douche samen achter één glaswand onder het raam.
+- **E**: bad langs de oostwand, inloopdouche in de westhoek, glazen wand tussen bad en wasmachine.
+- **F**: bad dwars onder het raam, wasmachine met droger erop in de hoek, douche met deur naast het toilet.
 
-`badkamer.skp` bevat alle vier de indelingen naast elkaar (D, A, C, B). Let op: de namen in het SketchUp-bestand zelf zijn nog niet hernoemd.
+`badkamer.skp` bevat vier indelingen naast elkaar (E, A, F, B). C1 t/m C4 en D staan er nog niet in, en de namen in het bestand zelf zijn nog de oude.
 
 Maten zijn afgeleid van de plattegrond en dus bij benadering.
