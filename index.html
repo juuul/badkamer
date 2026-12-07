@@ -509,7 +509,8 @@ function showerB(s){
   var t=s.tap||s.fix, k=new THREE.Group(); k.position.set(wx(t[0]),s.tapY||0,wz(t[1])); k.rotation.y=ROT[t[2]]; g.add(k);
   lc(0.035,0.035,0.12,20,0,1.05,0.06,M.chrome,k,'z');
   lc(0.028,0.028,0.03,20,-0.07,1.05,0.1,M.dark,k,'z'); lc(0.028,0.028,0.03,20,0.07,1.05,0.1,M.dark,k,'z');
-  lb(0.02,0.9,0.02,0.27,0.9,0.012,M.chrome,k); lc(0.02,0.02,0.2,16,0.27,1.55,0.05,M.chrome,k); lc(0.03,0.03,0.04,20,0.27,1.67,0.05,M.chrome,k);
+  var ro=s.rod||0.27;   // glijstang naast de kraan; negatief = andere kant
+  lb(0.02,0.9,0.02,ro,0.9,0.012,M.chrome,k); lc(0.02,0.02,0.2,16,ro,1.55,0.05,M.chrome,k); lc(0.03,0.03,0.04,20,ro,1.67,0.05,M.chrome,k);
   var a=s.arm||0.33; lb(0.02,0.02,a,0,2.1,a/2,M.chrome,q); lc(0.14,0.14,0.02,32,0,2.09,a,M.chrome,q);
   (s.glass||[]).forEach(function(a){
     var horiz=Math.abs(a[1]-a[3])<1e-6, len=horiz?Math.abs(a[2]-a[0]):Math.abs(a[3]-a[1]), mx=(a[0]+a[2])/2, mz=(a[1]+a[3])/2;
@@ -603,7 +604,7 @@ p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.48,3.08],'E',2.0)
 lay('e','B · D met bad en douche omgewisseld','Zoals D, maar het bad ligt nu langs de westwand en de inloopdouche staat in de oosthoek onder het raam, ingang aan de raamkant. De wastafel schuift 0,46 m op naar het toilet, wasmachine en droger 0,20 m. Handdoekradiator op de dichte douchewand.',
   [['x',1.44,1.58,W,0.08,'-']]);
 p=put('Ligbad','1,90 × 0,80 m, langs de westwand.',[0,0.80,0,1.90],'E',0,0.8,'1,90 × 0,80 m'); bathB(p,1);
-showerB({floor:[1.58,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.08,1.40,'N'],arm:0.16,tap:[1.78,1.40,'N'],tapY:0.15,glass:[[1.58,0.70,1.58,1.40]],tiles:[[2.574,0.7,0.012,1.4,2.6],[2.08,0.006,1.0,0.012,0.70],[2.08,1.394,1.0,0.012,2.6],[2.11,0.006,0.94,0.012,2.6]],info:'1,00 × 1,40 m, inloopdouche in de oosthoek. Glaswand van 0,70 m, ingang van 0,70 m aan de kant van het raam. Regendouche midden op de aangebouwde dichte zijwand, thermostaatkraan aan de kant van de ingang.',dim:'1,00 × 1,40 m'});
+showerB({floor:[1.58,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.08,1.40,'N'],arm:0.16,tap:[1.78,1.40,'N'],tapY:0.15,rod:-0.27,glass:[[1.58,0.70,1.58,1.40]],tiles:[[2.574,0.7,0.012,1.4,2.6],[2.08,0.006,1.0,0.012,0.70],[2.08,1.394,1.0,0.012,2.6],[2.11,0.006,0.94,0.012,2.6]],info:'1,00 × 1,40 m, inloopdouche in de oosthoek. Glaswand van 0,70 m, ingang van 0,70 m aan de kant van het raam. Regendouche midden op de aangebouwde dichte zijwand, thermostaatkraan aan de kant van de ingang.',dim:'1,00 × 1,40 m'});
 p=put('Handdoekradiator','0,50 × 1,20 m, onderkant op 0,30 m. Midden op de dichte douchewand, aan de kant van de wasmachine.',[1.83,2.33,1.52,1.60],'N',0,1.7,'0,50 × 1,20 m'); handB(p,1.2,0.3);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
 p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Direct tegen het bad.',[0,0.50,1.94,3.54],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
@@ -613,7 +614,7 @@ p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.94,3.54],'E',2.0)
 lay('c1','C1 · Zoals B, douche met schuifdeur','Zoals B, maar de douche is dicht. Douche van 0,94 m breed, precies in het muurstuk naast het raam. Vaste glaswand bij het raam en een glazen schuifdeur aan de kant van het bad. Handdoekradiator op de dichte douchewand.',
   [['x',1.44,1.64,W,0.08,'-']]);
 p=put('Ligbad','1,90 × 0,80 m, langs de westwand.',[0,0.80,0,1.90],'E',0,0.8,'1,90 × 0,80 m'); bathB(p,1);
-showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.11,1.40,'N'],arm:0.16,tap:[1.86,1.40,'N'],tapY:0.15,glass:[[1.64,0,1.64,0.72]],tiles:[[2.574,0.7,0.012,1.4,2.6],[2.11,0.006,0.94,0.012,2.6],[2.11,1.394,0.94,0.012,2.6]],info:'0,94 × 1,40 m, dichte douche in de oosthoek, sluit aan op het raam. Vaste glaswand van 0,72 m bij het raam, glazen schuifdeur van 0,74 m aan de badkant (opening ca. 0,65 m). Geen draairuimte nodig in de gang van 0,84 m tussen bad en douche. Regendouche op de dichte wand, thermostaatkraan bij de ingang.',dim:'0,94 × 1,40 m'});
+showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.11,1.40,'N'],arm:0.16,tap:[1.86,1.40,'N'],tapY:0.15,rod:-0.27,glass:[[1.64,0,1.64,0.72]],tiles:[[2.574,0.7,0.012,1.4,2.6],[2.11,0.006,0.94,0.012,2.6],[2.11,1.394,0.94,0.012,2.6]],info:'0,94 × 1,40 m, dichte douche in de oosthoek, sluit aan op het raam. Vaste glaswand van 0,72 m bij het raam, glazen schuifdeur van 0,74 m aan de badkant (opening ca. 0,65 m). Geen draairuimte nodig in de gang van 0,84 m tussen bad en douche. Regendouche op de dichte wand, thermostaatkraan bij de ingang.',dim:'0,94 × 1,40 m'});
 (function(){var g=items[items.length-1];
   var d=B(0.01,2.0,0.74,1.625,0,1.03,M.glass,g); d.castShadow=false;           // schuifdeur, schuift achter de vaste wand
   B(0.03,0.02,1.40,1.635,1.98,0.70,M.chrome,g);                                // rail
@@ -628,7 +629,7 @@ p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.94,3.54],'E',2.0)
 lay('c2','C2 · Zoals B, douche met draaideur','Zoals B, maar de douche is dicht en helemaal van glas. Douche van 0,94 m breed naast het raam. Glaswand aan de badkant, voorkant van glas met een draaideur naar de wasmachine. Geen gemetselde wand: meer licht. Handdoekradiator op de oostwand.',
   []);
 p=put('Ligbad','1,90 × 0,80 m, langs de westwand.',[0,0.80,0,1.90],'E',0,0.8,'1,90 × 0,80 m'); bathB(p,1);
-showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.58,0.60,'W'],tap:[2.58,1.15,'W'],glass:[[1.64,0,1.64,1.40],[2.36,1.40,2.58,1.40]],tiles:[[2.574,0.7,0.012,1.4,2.6],[2.11,0.006,0.94,0.012,2.6]],info:'0,94 × 1,40 m, dichte douche in de oosthoek, sluit aan op het raam. Vaste glaswand van 1,40 m aan de badkant. Voorkant van glas: draaideur van 0,71 m (draait naar buiten, scharnier aan de badkant) en een vast stuk van 0,22 m. Regendouche en thermostaatkraan op de oostwand.',dim:'0,94 × 1,40 m'});
+showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.58,0.60,'W'],tap:[2.58,1.15,'W'],rod:-0.27,glass:[[1.64,0,1.64,1.40],[2.36,1.40,2.58,1.40]],tiles:[[2.574,0.7,0.012,1.4,2.6],[2.11,0.006,0.94,0.012,2.6]],info:'0,94 × 1,40 m, dichte douche in de oosthoek, sluit aan op het raam. Vaste glaswand van 1,40 m aan de badkant. Voorkant van glas: draaideur van 0,71 m (draait naar buiten, scharnier aan de badkant) en een vast stuk van 0,22 m. Regendouche en thermostaatkraan op de oostwand.',dim:'0,94 × 1,40 m'});
 (function(){var g=items[items.length-1];
   var d=B(0.71,2.0,0.01,2.00,0,1.40,M.glass,g); d.castShadow=false;            // draaideur, dicht
   B(0.71,0.02,0.03,2.00,1.98,1.40,M.chrome,g);
