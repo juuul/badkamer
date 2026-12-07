@@ -164,7 +164,7 @@ body.hide-names .tag.item{display:none!important}
 <div class="cardx"><h3>A · Bad midden onder het raam</h3><p>Gemetselde plankjes naast het bad, inloopdouche, wasmachine en droger naast elkaar.</p><button data-go="b">Toon A</button></div>
 <div class="cardx"><h3>B · D met bad en douche omgewisseld</h3><p>Bad langs de westwand, inloopdouche in de oosthoek onder het raam, regendouche uit de aangebouwde zijwand, wastafel naast het bad.</p><button data-go="e">Toon B</button></div>
 <div class="cardx"><h3>C1 · Zoals B, douche met schuifdeur</h3><p>Dichte douche van 0,94 m breed, precies naast het raam. Vaste glaswand en een glazen schuifdeur aan de badkant. Geen draairuimte nodig.</p><button data-go="c1">Toon C1</button></div>
-<div class="cardx"><h3>C2 · Zoals B, douche met draaideur</h3><p>Dichte douche van 0,94 m breed, helemaal van glas. Draaideur aan de voorkant, naar de wasmachine. Meer licht, handdoekradiator op de oostwand.</p><button data-go="c2">Toon C2</button></div>
+<div class="cardx"><h3>C2 · Zoals B, douche met draaideur</h3><p>Dichte douche van 0,94 m breed, helemaal van glas. Draaideur aan de voorkant, naar de wasmachine. Meer licht, grote radiator op de oostwand.</p><button data-go="c2">Toon C2</button></div>
 <div class="cardx"><h3>D · Bad langs de oostwand</h3><p>Inloopdouche in de westhoek, douche van 1,00 m breed, wastafel naast de douche, glazen wand tussen bad en wasmachine.</p><button data-go="d">Toon D</button></div>
 <div class="cardx"><h3>E · Gestapeld, douche met deur</h3><p>Bad dwars onder het raam, wasmachine met droger erop in de hoek, douche met deur naast het toilet, aluminium wand en handdoekradiator.</p><button data-go="n">Toon E</button></div>
 </div></section>
@@ -626,7 +626,7 @@ p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 
 p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.94,3.54],'E',2.0); mirrorB(p,1.6,1.05,1.85);
 
 // ---------- Indeling C2: zoals B, douche dicht met een draaideur aan de voorkant
-lay('c2','C2 · Zoals B, douche met draaideur','Zoals B, maar de douche is dicht en helemaal van glas. Douche van 0,94 m breed naast het raam. Glaswand aan de badkant, voorkant van glas met een draaideur naar de wasmachine. Geen gemetselde wand: meer licht. Handdoekradiator op de oostwand.',
+lay('c2','C2 · Zoals B, douche met draaideur','Zoals B, maar de douche is dicht en helemaal van glas. Douche van 0,94 m breed naast het raam. Glaswand aan de badkant, voorkant van glas met een draaideur naar de wasmachine. Geen gemetselde wand: meer licht. Grote design radiator op de oostwand.',
   []);
 p=put('Ligbad','1,90 × 0,80 m, langs de westwand.',[0,0.80,0,1.90],'E',0,0.8,'1,90 × 0,80 m'); bathB(p,1);
 showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.58,0.60,'W'],tap:[2.58,1.15,'W'],rod:-0.27,glass:[[1.64,0,1.64,1.40],[2.36,1.40,2.58,1.40]],tiles:[[2.574,0.7,0.012,1.4,2.6],[2.11,0.006,0.94,0.012,2.6]],info:'0,94 × 1,40 m, dichte douche in de oosthoek, sluit aan op het raam. Vaste glaswand van 1,40 m aan de badkant. Voorkant van glas: draaideur van 0,71 m (draait naar buiten, scharnier aan de badkant) en een vast stuk van 0,22 m. Regendouche en thermostaatkraan op de oostwand.',dim:'0,94 × 1,40 m'});
@@ -636,7 +636,7 @@ showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.58,0.60,'W'],
   B(0.02,0.35,0.02,2.30,0.9,1.38,M.chrome,g); B(0.02,0.35,0.02,2.30,0.9,1.42,M.chrome,g);
   B(0.03,0.08,0.03,1.66,0.3,1.40,M.chrome,g); B(0.03,0.08,0.03,1.66,1.7,1.40,M.chrome,g);   // scharnieren
 })();
-p=put('Handdoekradiator','0,50 × 1,20 m, onderkant op 0,30 m. Op de oostwand tussen douche en wasmachine, buiten de draaicirkel van de deur.',[2.50,2.58,1.62,2.12],'W',0,1.7,'0,50 × 1,20 m'); handB(p,1.2,0.3);
+p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de oostwand tussen douche en wasmachine, buiten de draaicirkel van de deur. Ook om handdoeken aan te hangen.',[2.50,2.58,1.52,2.12],'W',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
 p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Direct tegen het bad.',[0,0.50,1.94,3.54],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
 p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.94,3.54],'E',2.0); mirrorB(p,1.6,1.05,1.85);
