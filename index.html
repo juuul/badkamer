@@ -170,7 +170,7 @@ body.hide-names .tag.item{display:none!important}
 <div class="cardx"><h3>C2 · Zoals B, douche met draaideur</h3><p>Dichte douche van 0,94 m breed, helemaal van glas. Draaideur aan de voorkant, naar de wasmachine. Meer licht, grote radiator op de oostwand.</p><button data-go="c2">Toon C2</button></div>
 <div class="cardx"><h3>C3 · Zoals C2, deur aan de muur met stang</h3><p>Pendeldeur met scharnieren aan de oostmuur, zodat de deur niet op het glas rust. Stabilisatiestang over de voorkant voor een stevige glazen hoek.</p><button data-go="c3">Toon C3</button></div>
 <div class="cardx"><h3>C4 · Zoals C3, stenen muurtje met deur</h3><p>Gemetseld muurtje van 0,24 m in de hoek. De deur hangt aan het muurtje en draait naar buiten. Geen stang nodig, radiator van 0,50 m.</p><button data-go="c4">Toon C4</button></div>
-<div class="cardx"><h3>D · Natte zone onder het raam</h3><p>Bad en douche samen achter één heldere glaswand onder het raam. Het water blijft op één plek, de rest van de badkamer blijft droog en ruim.</p><button data-go="nz">Toon D</button></div>
+<div class="cardx"><h3>D · Natte zone onder het raam</h3><p>Bad en douche samen achter één heldere glaswand onder het raam. Ingang aan de badkant, vast glas voor de douche. Het water blijft op één plek.</p><button data-go="nz">Toon D</button></div>
 <div class="cardx"><h3>E · Bad langs de oostwand</h3><p>Inloopdouche in de westhoek, douche van 1,00 m breed, wastafel naast de douche, glazen wand tussen bad en wasmachine.</p><button data-go="d">Toon E</button></div>
 <div class="cardx"><h3>F · Gestapeld, douche met deur</h3><p>Bad dwars onder het raam, wasmachine met droger erop in de hoek, douche met deur naast het toilet, aluminium wand en handdoekradiator.</p><button data-go="n">Toon F</button></div>
 </div></section>
@@ -686,16 +686,16 @@ p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 
 p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.94,3.54],'E',2.0); mirrorB(p,1.6,1.05,1.85);
 
 // ---------- Indeling nz (knop D): natte zone, bad en douche samen achter één glaswand onder het raam
-lay('nz','D · Natte zone onder het raam','Bad en douche samen in één natte zone over de hele breedte, achter één heldere glaswand. Bad van 1,70 m onder het raam, douche van 0,88 m in de oosthoek. Lange afvoergoot langs het glas. De rest van de badkamer blijft droog.',
+lay('nz','D · Natte zone onder het raam','Bad en douche samen in één natte zone over de hele breedte, achter één heldere glaswand. Bad van 1,70 m onder het raam, douche van 0,88 m in de oosthoek. Ingang aan de badkant, zodat er vast glas voor de douche staat. Lange afvoergoot langs het glas. De rest van de badkamer blijft droog.',
   []);
 p=put('Ligbad','1,70 × 0,75 m, onder het raam in de natte zone. Instappen vanaf de douchevloer.',[0,1.70,0,0.75],'S',0,0.8,'1,70 × 0,75 m'); bathB(p,-1);
-showerB({floor:[0,2.58,0,1.40],drain:[0.10,2.48,1.30,1.35],fix:[2.58,0.45,'W'],tap:[2.58,0.95,'W'],rod:-0.27,glass:[[0,1.40,1.80,1.40]],tiles:[[2.574,0.70,0.012,1.40,2.6],[2.11,0.006,0.94,0.012,2.6],[0.82,0.006,1.64,0.012,0.70],[0.006,0.70,0.012,1.40,2.6]],info:'Natte zone 2,58 × 1,40 m. Douche 0,88 m breed in de oosthoek, ingang van 0,78 m naast de douche. Heldere glaswand van 1,80 m langs de hele natte zone, zodat het daglicht van het raam de kamer in valt. Lange afvoergoot langs het glas. Regendouche en thermostaatkraan op de oostwand.',dim:'2,58 × 1,40 m'});
-(function(){var g=item('Stabilisatiestang','Ronde rvs stang van 0,78 m, van het losse eind van de glaswand naar de oostmuur, boven de ingang.',0);
-  B(0.78,0.02,0.025,2.19,1.98,1.40,M.chrome,g); addLabel(g,'Stang','0,78 m',2.19,2.15,1.40);})();
-p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Op de oostwand, direct naast de ingang van de natte zone.',[2.50,2.58,1.52,2.12],'W',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
+showerB({floor:[0,2.58,0,1.40],drain:[0.10,2.48,1.30,1.35],fix:[2.58,0.45,'W'],tap:[2.58,0.95,'W'],rod:-0.27,glass:[[0.78,1.40,2.58,1.40]],tiles:[[2.574,0.70,0.012,1.40,2.6],[2.11,0.006,0.94,0.012,2.6],[0.82,0.006,1.64,0.012,0.70],[0.006,0.70,0.012,1.40,2.6]],info:'Natte zone 2,58 × 1,40 m. Douche 0,88 m breed in de oosthoek. Ingang van 0,78 m aan de badkant, bij de westmuur, zodat de douche achter vast glas zit en er niet naar buiten spat. Heldere glaswand van 1,80 m langs de natte zone, zodat het daglicht van het raam de kamer in valt. Lange afvoergoot langs het glas. Regendouche en thermostaatkraan op de oostwand.',dim:'2,58 × 1,40 m'});
+(function(){var g=item('Stabilisatiestang','Ronde rvs stang van 0,78 m, van het losse eind van de glaswand naar de westmuur, boven de ingang.',0);
+  B(0.78,0.02,0.025,0.39,1.98,1.40,M.chrome,g); addLabel(g,'Stang','0,78 m',0.39,2.15,1.40);})();
+p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Op de westwand, direct naast de ingang van de natte zone.',[0,0.08,1.52,2.12],'E',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.22,3.42],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
-p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.80,3.40],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.80,3.40],'E',2.0); mirrorB(p,1.6,1.05,1.85);
+p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Naast de handdoekradiator, tot vlak voor de deur.',[0,0.50,2.22,3.82],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,2.22,3.82],'E',2.0); mirrorB(p,1.6,1.05,1.85);
 
 // ---------- Indeling b (knop A)
 lay('b','A · Bad midden onder het raam','Bad midden onder het raam. Langs de oostwand: toilet, wasmachine, droger, dichte wand en inloopdouche met de opening naar het raam. Wastafel aan de westwand. Geen kast.',
