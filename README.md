@@ -1,6 +1,6 @@
 # Badkamer 3D
 
-Interactieve 3D-plattegrond van de badkamer (2,58 × 4,77 m) met negen indelingen (A, B, C1–C4, D, E, F). Live op juliaan.eu/badkamer/.
+Interactieve 3D-plattegrond van de badkamer (2,58 × 4,77 m) met tien indelingen (A, B, C1–C5, D, E, F). Live op juliaan.eu/badkamer/.
 
 Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt van een CDN geladen.
 
@@ -18,10 +18,11 @@ Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt v
 - **C2**: zoals B, glazen douche met draaideur.
 - **C3**: zoals C2, pendeldeur aan de oostmuur en stabilisatiestang.
 - **C4**: zoals C3, stenen muurtje in de hoek met de deur eraan.
+- **C5**: zoals C4, maar het stenen muurtje staat tegen de oostmuur met de deur eraan.
 - **D**: natte zone, bad en douche samen achter één glaswand onder het raam.
 - **E**: bad langs de oostwand, inloopdouche in de westhoek, glazen wand tussen bad en wasmachine.
 - **F**: bad dwars onder het raam, wasmachine met droger erop in de hoek, douche met deur naast het toilet.
 
-`badkamer.skp` bevat vier indelingen naast elkaar (E, A, F, B). C1 t/m C4 en D staan er nog niet in, en de namen in het bestand zelf zijn nog de oude.
+`badkamer.skp` bevat vier indelingen naast elkaar (E, A, F, B). C1 t/m C5 en D staan er nog niet in, en de namen in het bestand zelf zijn nog de oude.
 
 Maten zijn afgeleid van de plattegrond en dus bij benadering.
