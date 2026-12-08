@@ -847,12 +847,18 @@ var spotDiscs=SPOT_POS.map(function(q){var d=new THREE.Mesh(new THREE.CylinderGe
 var dims=new THREE.Group(); scene.add(dims);
 (function(){
   var lm=new THREE.LineBasicMaterial({color:0x2f78c4});
-  function line(a,b){var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],0.02,a[1]),new THREE.Vector3(b[0],0.02,b[1])]);dims.add(new THREE.Line(g,lm));}
+  function line(a,b,y,lay){y=y||0.02;var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],y,a[1]),new THREE.Vector3(b[0],y,b[1])]);var l=new THREE.Line(g,lm);l.userData.lay=lay;dims.add(l);}
   var z0=wz(-0.45), x0=wx(-0.5);
   line([wx(0),z0],[wx(W),z0]); line([wx(0),z0-0.08],[wx(0),z0+0.08]); line([wx(W),z0-0.08],[wx(W),z0+0.08]);
   line([x0,wz(0)],[x0,wz(L)]); line([x0-0.08,wz(0)],[x0+0.08,wz(0)]); line([x0-0.08,wz(L)],[x0+0.08,wz(L)]);
-  function dl(t,x,z){var d=document.createElement('div');d.className='tag dim';d.textContent=t;labelsEl.appendChild(d);labels.push({el:d,pos:new THREE.Vector3(x,0.05,z),minH:0,kind:'dim',lay:'all'});}
+  function dl(t,x,z,y,lay){var d=document.createElement('div');d.className='tag dim';d.textContent=t;labelsEl.appendChild(d);labels.push({el:d,pos:new THREE.Vector3(x,y||0.05,z),minH:0,kind:'dim',lay:lay||'all'});}
+  // maatlijn met streepjes aan de uiteinden, alleen in één indeling
+  function mline(x1,z1,x2,z2,y,t,lay){var hx=(x1===x2)?0.06:0,hz=(z1===z2)?0.06:0;
+    line([wx(x1),wz(z1)],[wx(x2),wz(z2)],y,lay); line([wx(x1)-hx,wz(z1)-hz],[wx(x1)+hx,wz(z1)+hz],y,lay); line([wx(x2)-hx,wz(z2)-hz],[wx(x2)+hx,wz(z2)+hz],y,lay);
+    dl(t,wx((x1+x2)/2),wz((z1+z2)/2),y,lay);}
   dl('2,58 m',0,z0); dl('4,77 m',x0,0); dl('1,595 × 0,175 m, met deur',wx(0.0875),wz(3.62));   // muurverdikking
+  mline(1.90,0.45,2.58,0.45,0.62,'bad – oostmuur 0,68 m','nz');   // D: ruimte naast het bad
+  mline(0.95,0.75,0.95,1.40,0.05,'bad – glas 0,65 m','nz');       // D: loopruimte voor het bad
 })();
 
 // ---------- Toestand en knoppen
@@ -876,7 +882,7 @@ function apply(){
   items.forEach(function(g){g.visible=st.h>=g.userData.minH&&!hiddenIn(g);});
   wcw.visible=st.wc; pivot.visible=st.door; document.getElementById('tDoor').setAttribute('aria-pressed',st.door); document.getElementById('tWc').setAttribute('aria-pressed',st.wc);
   ceiling.visible=st.ceil&&st.h>=2.33;
-  dims.visible=st.dims;
+  dims.visible=st.dims; dims.children.forEach(function(c){c.visible=!c.userData.lay||c.userData.lay===curLay;});
   document.body.classList.toggle('show-dims',st.dims);
   setPressed(document.getElementById('gWall'),function(b){return parseFloat(b.dataset.h)===st.h;});
   setPressed(document.getElementById('gLay'),function(b){return b.dataset.l===curLay;});
