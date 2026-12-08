@@ -715,20 +715,23 @@ p=put('Spiegel','1,20 m breed, verlichting erboven.',[0,0.50,1.96,3.16],'E',2.0)
 
 // ---------- Indeling nz (knop D): natte zone, bad en douche samen achter één glaswand onder het raam
 lay('nz','D · Natte zone onder het raam','Bad en douche samen in één natte zone over de hele breedte, achter één heldere glaswand. Bad van 1,90 m onder het raam, douchehoek van 0,68 m in de oosthoek. Ingang in het midden met een glazen schuifdeur, helder glas voor het bad en voor de douche. Lange afvoergoot langs het glas. Tegen de raammuur, tussen bad en oostmuur, een betegeld muurtje met een nis voor de spulletjes. De rest van de badkamer blijft droog.',
-  [['x',0.075,1.90,2.58,0.15,'+',[{a:2.00,b:2.48,y0:0.95,y1:1.55}]]]);
+  [['x',0.075,1.90,2.58,0.15,'+',[{a:2.00,b:2.48,y0:0.60,y1:1.80}]]]);
 p=put('Ligbad','1,90 × 0,75 m, onder het raam in de natte zone. Instappen vanaf de douchevloer.',[0,1.90,0,0.75],'S',0,0.8,'1,90 × 0,75 m'); bathB(p,-1);
-showerB({floor:[0,2.58,0,1.40],drain:[0.10,2.48,1.30,1.35],fix:[2.58,1.00,'W'],tap:[2.58,0.50,'W'],rod:-0.27,clear:true,glass:[[0,1.40,0.90,1.40],[1.68,1.40,2.58,1.40]],tiles:[[2.574,0.70,0.012,1.40,2.6],[2.11,0.006,0.94,0.012,2.6],[0.82,0.006,1.64,0.012,0.70],[0.006,0.70,0.012,1.40,2.6]],info:'Natte zone 2,58 × 1,40 m. Douchehoek van 0,68 m in de oosthoek. De regendouche hangt verder naar voren, boven de loopruimte, zodat je ongeveer 0,90 m ruimte om je heen hebt. Ingang van 0,78 m in het midden, tegenover de vrije gang, met een glazen schuifdeur van 0,82 m die naar links achter het glas voor het bad schuift. Vaste heldere glaswanden van 0,90 m voor het bad en voor de douche, zodat de douche niet naar buiten spat en zodat het daglicht van het raam de kamer in valt. Lange afvoergoot langs het glas. Regendouche en thermostaatkraan op de oostwand.',dim:'2,58 × 1,40 m'});
+showerB({floor:[0,2.58,0,1.40],drain:[0.10,2.48,1.30,1.35],fix:[2.58,1.00,'W'],tap:[2.58,0.50,'W'],rod:-0.27,clear:true,glass:[[0,1.40,0.90,1.40],[1.68,1.40,2.58,1.40]],tiles:[[1.897,0.075,0.006,0.15,2.6],[2.003,0.075,0.006,0.15,1.20,0.60],[2.477,0.075,0.006,0.15,1.20,0.60],[2.24,0.075,0.48,0.15,0.006,1.794],[2.574,0.70,0.012,1.40,2.6],[2.11,0.006,0.94,0.012,2.6],[0.82,0.006,1.64,0.012,0.70],[0.006,0.70,0.012,1.40,2.6]],info:'Natte zone 2,58 × 1,40 m. Douchehoek van 0,68 m in de oosthoek. De regendouche hangt verder naar voren, boven de loopruimte, zodat je ongeveer 0,90 m ruimte om je heen hebt. Ingang van 0,78 m in het midden, tegenover de vrije gang, met een glazen schuifdeur van 0,82 m die naar links achter het glas voor het bad schuift. Vaste heldere glaswanden van 0,90 m voor het bad en voor de douche, zodat de douche niet naar buiten spat en zodat het daglicht van het raam de kamer in valt. Lange afvoergoot langs het glas. Regendouche en thermostaatkraan op de oostwand.',dim:'2,58 × 1,40 m'});
 (function(){var g=items[items.length-1];   // glazen schuifdeur in de ingang, schuift naar links achter het glas voor het bad
   var d=B(0.82,2.0,0.01,1.29,0,1.42,M.clearGlass,g); d.castShadow=false;
   B(0.02,0.35,0.02,1.62,0.9,1.40,M.chrome,g); B(0.02,0.35,0.02,1.62,0.9,1.44,M.chrome,g);
   B(1.72,0.02,0.03,0.86,1.98,1.43,M.chrome,g);   // rail
 })();
-(function(){var g=item('Muurtje met nis','Betegeld muurtje tegen de raammuur, tussen het bad en de oostmuur: 0,68 m breed, 0,15 m diep, tot het plafond. Nis van 0,48 × 0,60 m vanaf 0,95 m hoogte, met een marmeren plankje in het midden. Voor shampoo, zeep en andere spulletjes.',0);
-  marbleUV(B(0.48,0.02,0.15,2.24,1.24,0.075,marbleWallMat,g),0.60,0.60);   // plankje
-  marbleUV(B(0.48,0.015,0.15,2.24,0.95,0.075,marbleWallMat,g),0.60,0.60);  // bodem nis
-  [[2.08,0.965,0.03,0.18,M.white],[2.16,0.965,0.028,0.15,M.towelB],[2.38,1.26,0.025,0.12,M.chrome],[2.30,1.26,0.03,0.16,M.white]].forEach(function(f){
+(function(){var g=item('Muurtje met nis','Betegeld muurtje tegen de raammuur, tussen het bad en de oostmuur: 0,68 m breed, 0,15 m diep, tot het plafond, ook de zijkant boven het bad betegeld. Nis van 0,48 × 1,20 m (van 0,60 tot 1,80 m hoog), binnenkant betegeld, met drie marmeren plankjes: vier vakken voor shampoo, zeep en andere spulletjes. Warme LED-strip bovenin.',1.81);
+  [0.60,0.90,1.20,1.50].forEach(function(y,i){marbleUV(B(0.468,0.025,0.15,2.24,y,0.075,marbleWallMat,g),0.60,0.60);});   // bodem + drie plankjes
+  var led=B(0.44,0.01,0.02,2.24,1.775,0.13,M.light,g); led.castShadow=false;                                                  // LED-strip
+  [[2.08,0.625,0.03,0.20,M.white],[2.16,0.625,0.028,0.16,M.towelB],[2.38,0.625,0.032,0.22,M.chrome],
+   [2.10,0.925,0.026,0.14,M.chrome],[2.30,0.925,0.03,0.18,M.white],[2.38,0.925,0.025,0.12,M.towelA],
+   [2.14,1.225,0.03,0.08,M.white],[2.34,1.225,0.028,0.15,M.towelB],
+   [2.22,1.525,0.035,0.06,M.wood2],[2.36,1.525,0.03,0.12,M.white]].forEach(function(f){
     lc(f[2],f[2],f[3],16,0,f[3]/2,0,f[4],sub(g,wx(f[0]),f[1],wz(0.07)));});
-  addLabel(g,'Nis','0,48 × 0,60 m',2.24,1.75,0.10);})();
+  addLabel(g,'Nis','0,48 × 1,20 m',2.24,1.95,0.10);})();
 (function(){var g=item('Stabilisatiestang','Ronde rvs stang van 2,58 m over de hele breedte, van muur tot muur bovenop beide glaswanden. Houdt beide losse glaseinden bij de ingang stevig.',0);
   B(2.58,0.02,0.025,1.29,1.98,1.40,M.chrome,g); addLabel(g,'Stang','2,58 m',1.29,2.15,1.40);})();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Op de oostwand, tussen de natte zone en de wasmachine.',[2.50,2.58,1.52,2.12],'W',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
