@@ -744,10 +744,10 @@ p=put('Spiegel','1,40 m breed, verlichting erboven.',[0,0.50,1.76,3.16],'E',2.0)
 // ---------- Indeling nu (knop Nu): de huidige badkamer, naar de oude plattegrond en foto's
 lay('nu','Nu · Huidige badkamer','De badkamer zoals hij nu is, naar de oude plattegrond en foto\'s (maten bij benadering). Bad langs de westwand onder het raam met een betegeld plateau ernaast. Langs de oostwand: wasmachine en droger onder een blad, twee wastafels, een kolom met open plankjes en het toilet. Inloopdouche in de zuidwesthoek, opening aan de noordkant.',
   [['z',1.15,2.60,3.73,0.09,'-'],['x',2.64,0.61,1.195,0.08,'+'],['x',3.69,0.175,1.195,0.08,'-'],['z',2.36,2.80,3.60,0.44,''],['x',2.81,2.02,2.14,0.02,''],['x',3.59,2.02,2.14,0.02,'']]);
-p=put('Ligbad','ca. 1,80 × 0,80 m, langs de westwand, tegen de raammuur. Ingebouwd en betegeld.',[0.17,0.97,0,1.80],'E',0,0.8,'1,80 × 0,80 m'); bathB(p,-1);
+p=put('Ligbad','1,90 × 0,90 m, langs de westwand, tegen de raammuur. Ingebouwd en betegeld.',[0.17,1.07,0,1.90],'E',0,0.8,'1,90 × 0,90 m'); bathB(p,-1);
 (function(){var g=item('Plateau','Betegeld plateau langs het bad, ca. 0,17 m breed en 1,00 m hoog. Met de badkraan en plek voor flessen.',0);
-  marbleUV(B(0.17,1.0,1.80,0.085,0,0.90,marbleWallMat,g),0.60,0.60); B(0.17,0.02,1.80,0.085,1.0,0.90,M.stone,g);
-  addLabel(g,'Plateau','1,00 m hoog',0.085,1.2,0.90);})();
+  marbleUV(B(0.17,1.0,1.90,0.085,0,0.95,marbleWallMat,g),0.60,0.60); B(0.17,0.02,1.90,0.085,1.0,0.95,M.stone,g);
+  addLabel(g,'Plateau','1,00 m hoog',0.085,1.2,0.95);})();
 p=put('Wasmachine en droger','ca. 1,22 × 0,60 m. Naast elkaar onder een donker stenen blad, tegen de raammuur.',[1.98,2.58,0.02,1.24],'W',0,1.2,'1,22 × 0,60 m');
 washerB(sub(p,-0.305,0,0.01),0.6,0.58,0.85); dryerB(sub(p,0.305,0,0.01),0.6,0.58,0.85); lb(1.22,0.03,0.6,0,0.86,0,M.dark,p);
 p=put('Wastafelmeubel','ca. 1,56 × 0,50 m, twee kommen, donker stenen blad.',[2.08,2.58,1.24,2.80],'W',0,1.1,'1,56 × 0,50 m'); vanityB(p,2);
@@ -773,13 +773,13 @@ p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.56,3.16],'E',2.0)
 
 // ---------- Indeling a2 (knop A2): zoals A, regendouche op de oostmuur
 lay('a2','A2 · Zoals A, regendouche op de oostmuur','Zoals A, maar de regendouche hangt op de oostmuur en sproeit naar de glaswand. De thermostaatkraan zit vooraan bij de ingang, in een voorzetwandje van 10 cm, zodat er niet in de steense buurmuur gefreesd hoeft te worden. In de achterwand een betegelde nis met plankjes voor shampoo. Langs de oostwand: toilet, wasmachine, droger, dichte wand en inloopdouche met de opening naar het raam. Wastafel aan de westwand. Geen kast.',
-  [['x',2.415,1.58,W,0.15,'-',[{a:1.84,b:2.32,y0:0.60,y1:1.80}]],['z',2.53,0.80,2.34,0.10,'-']]);
+  [['x',2.415,1.58,W,0.15,'-',[{a:1.84,b:2.32,y0:0.60,y1:1.80}]],['x',2.466,1.84,2.32,0.046,''],['z',2.53,0.80,2.34,0.10,'-']]);
 p=put('Ligbad','1,90 × 0,80 m, midden onder het raam.',[0.34,2.24,0,0.80],'S',0,0.8,'1,90 × 0,80 m'); bathB(p,-1);
 (function(){var g=item('Gemetselde planchetten','Links en rechts van het bad, 0,34 × 0,80 m, hoogte 0,61 m. Van marmer, ook het blad (plateau) erop.',0);
   [[0,0.34],[2.24,2.58]].forEach(function(r){var w=r[1]-r[0],x=(r[0]+r[1])/2;
     marbleUV(B(w,0.58,0.8,x,0,0.4,marbleWallMat,g),0.60,0.60); marbleUV(B(w,0.03,0.8,x,0.58,0.4,marbleWallMat,g),0.60,0.60);});
   addLabel(g,'Plankje','0,34 × 0,80 m',0.17,0.8,0.4); addLabel(g,'Plankje','0,34 × 0,80 m',2.41,0.8,0.4);})();
-showerB({floor:[1.58,2.48,0.80,2.34],drain:[2.39,2.44,0.9,2.24],fix:[2.48,1.90,'W'],tap:[2.48,1.05,'W'],rod:0.27,glass:[[1.58,1.40,1.58,2.34]],tiles:[[2.474,1.57,0.012,1.54,2.6],[1.71,2.334,0.26,0.012,2.6],[2.40,2.334,0.16,0.012,2.6],[2.08,2.334,0.48,0.012,0.60],[2.08,2.334,0.48,0.012,0.80,1.80],[2.08,2.465,0.48,0.05,1.20,0.60],[1.843,2.39,0.006,0.10,1.20,0.60],[2.317,2.39,0.006,0.10,1.20,0.60],[2.08,2.39,0.48,0.10,0.006,1.794]],info:'0,90 × 1,54 m. Direct tegen het bad, glaswand van 0,94 m, opening van 0,60 m aan de kant van het raam. Voorzetwandje van 10 cm tegen de oostmuur (steens buurmuur): daarin zitten de inbouwthermostaat en de leidingen, de buurmuur blijft heel. Regendouche op het voorzetwandje, 0,44 m voor de achterwand: je staat eronder met de nis voor je, en de ingang blijft droger. Thermostaatkraan en glijstang vooraan bij de ingang, zodat je de kraan opendraait zonder nat te worden. Badzijde en plankje waterdicht betegelen.',dim:'0,90 × 1,54 m'});
+showerB({floor:[1.58,2.48,0.80,2.34],drain:[2.39,2.44,0.9,2.24],fix:[2.48,1.90,'W'],tap:[2.48,1.05,'W'],rod:0.27,glass:[[1.58,1.40,1.58,2.34]],tiles:[[2.474,1.57,0.012,1.54,2.6],[1.71,2.334,0.26,0.012,2.6],[2.40,2.334,0.16,0.012,2.6],[2.08,2.334,0.48,0.012,0.60],[2.08,2.334,0.48,0.012,0.80,1.80],[2.08,2.44,0.48,0.006,1.20,0.60],[1.843,2.39,0.006,0.10,1.20,0.60],[2.317,2.39,0.006,0.10,1.20,0.60],[2.08,2.39,0.48,0.10,0.006,1.794]],info:'0,90 × 1,54 m. Direct tegen het bad, glaswand van 0,94 m, opening van 0,60 m aan de kant van het raam. Voorzetwandje van 10 cm tegen de oostmuur (steens buurmuur): daarin zitten de inbouwthermostaat en de leidingen, de buurmuur blijft heel. Regendouche op het voorzetwandje, 0,44 m voor de achterwand: je staat eronder met de nis voor je, en de ingang blijft droger. Thermostaatkraan en glijstang vooraan bij de ingang, zodat je de kraan opendraait zonder nat te worden. Badzijde en plankje waterdicht betegelen.',dim:'0,90 × 1,54 m'});
 (function(){var g=item('Voorzetwand','0,10 m dik, tegen de oostmuur in de douche, van de voorkant van het bad tot de achterwand, tot het plafond. Betegeld. Hierin zitten de inbouwthermostaat en de leidingen, zodat er niet in de steense buurmuur gefreesd hoeft te worden.',0);
   addLabel(g,'Voorzetwand','0,10 m',2.53,1.9,1.57);})();
 (function(){var g=item('Nis in de achterwand','Nis van 0,48 × 1,20 m (van 0,60 tot 1,80 m hoog), 10 cm diep, in de dichte achterwand van de douche. Binnenkant betegeld, drie marmeren plankjes: vier vakken voor shampoo, zeep en andere spulletjes. Warme LED-strip bovenin. De achterwand is hiervoor 15 cm dik.',1.81);
@@ -882,7 +882,7 @@ var dims=new THREE.Group(); scene.add(dims);
   mline(1.58,1.95,2.58,1.95,0.05,'breed 1,00 m','b');              // A: binnenmaten douche
   mline(2.35,0.80,2.35,2.34,0.05,'diep 1,54 m','b');
   mline(1.66,0.80,1.66,1.40,0.05,'ingang 0,60 m','b');
-  mline(0.97,1.0,1.98,1.0,0.05,'bad – blad 1,01 m','nu');   // Nu: loopruimte
+  mline(1.07,1.0,1.98,1.0,0.05,'bad – blad 0,91 m','nu');   // Nu: loopruimte
   mline(0,2.62,0.61,2.62,0.05,'ingang 0,61 m','nu');
   mline(0.175,3.80,1.195,3.80,0.05,'achterwand 1,02 m','nu');
   mline(1.195,3.20,2.02,3.20,0.05,'douche – kast 0,83 m','nu');
