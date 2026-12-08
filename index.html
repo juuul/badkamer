@@ -4,8 +4,8 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Badkamer 3D plattegrond · tien indelingen</title>
-<meta name="description" content="Interactieve 3D-plattegrond van de badkamer met tien indelingen en een SketchUp-bestand om te downloaden.">
+<title>Badkamer 3D plattegrond · elf indelingen</title>
+<meta name="description" content="Interactieve 3D-plattegrond van de badkamer met elf indelingen en een SketchUp-bestand om te downloaden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -105,7 +105,7 @@ body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de m
 <nav aria-label="Hoofdmenu"><a href="#plattegrond">Plattegrond</a><a href="#indelingen">Indelingen</a><a href="#sketchup">SketchUp</a><a href="#bediening">Bediening</a></nav></div></header>
 <main id="top">
 <div class="hero"><h1>Badkamer in 3D</h1>
-<p>Bekijk tien indelingen van de badkamer (2,58 × 4,77 m), draai ze rond en meet na. Ook als SketchUp-bestand te downloaden.</p>
+<p>Bekijk elf indelingen van de badkamer (2,58 × 4,77 m), draai ze rond en meet na. Ook als SketchUp-bestand te downloaden.</p>
 <a class="btn" href="#plattegrond">Bekijk in 3D</a><a class="btn alt" href="badkamer.skp" download>Download SketchUp</a></div>
 <div class="viewer-wrap" id="plattegrond"><div class="vlayout">
 <div class="topbar">
@@ -113,6 +113,7 @@ body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de m
   <div class="grp" role="group" aria-label="Indeling" id="gLay">
     <span class="lbl">Indeling</span>
     <button data-l="b" aria-pressed="false">A</button>
+    <button data-l="a2" aria-pressed="false">A2</button>
     <button data-l="e" aria-pressed="false">B</button>
     <button data-l="c1" aria-pressed="false">C1</button>
     <button data-l="c2" aria-pressed="false">C2</button>
@@ -165,8 +166,9 @@ body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de m
 <div id="tiles" hidden aria-label="Tegels kiezen"></div>
 </aside>
 </div></div>
-<section class="blk" id="indelingen"><h2>De tien indelingen</h2><div class="cards">
+<section class="blk" id="indelingen"><h2>De elf indelingen</h2><div class="cards">
 <div class="cardx"><h3>A · Bad midden onder het raam</h3><p>Gemetselde plankjes naast het bad, inloopdouche, wasmachine en droger naast elkaar.</p><button data-go="b">Toon A</button></div>
+<div class="cardx"><h3>A2 · Zoals A, ingebouwd bad met plateau</h3><p>Bad van 1,70 m in een marmeren ombouw onder het raam. Aan het voeteneind een plateau van 0,80 × 0,80 m voor alle spullen.</p><button data-go="a2">Toon A2</button></div>
 <div class="cardx"><h3>B · E met bad en douche omgewisseld</h3><p>Bad langs de westwand, inloopdouche in de oosthoek onder het raam, regendouche uit de aangebouwde zijwand, wastafel aan de westwand.</p><button data-go="e">Toon B</button></div>
 <div class="cardx"><h3>C1 · Zoals B, douche met schuifdeur</h3><p>Dichte douche van 0,94 m breed, precies naast het raam. Vaste glaswand en een glazen schuifdeur aan de badkant. Geen draairuimte nodig.</p><button data-go="c1">Toon C1</button></div>
 <div class="cardx"><h3>C2 · Zoals B, douche met draaideur</h3><p>Dichte douche van 0,94 m breed, helemaal van glas. Draaideur aan de voorkant, naar de wasmachine. Meer licht, grote radiator op de oostwand.</p><button data-go="c2">Toon C2</button></div>
@@ -178,7 +180,7 @@ body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de m
 <div class="cardx"><h3>F · Gestapeld, douche met deur</h3><p>Bad dwars onder het raam, wasmachine met droger erop in de hoek, douche met deur naast het toilet, aluminium wand en handdoekradiator.</p><button data-go="n">Toon F</button></div>
 </div></section>
 <section class="blk" id="sketchup"><h2>SketchUp-bestand</h2>
-<p>Vier indelingen staan naast elkaar in één bestand (E, A, F en B van links naar rechts; C1 t/m C5 en D nog niet), met maten in millimeters.</p>
+<p>Vier indelingen staan naast elkaar in één bestand (E, A, F en B van links naar rechts; A2, C1 t/m C5 en D nog niet), met maten in millimeters.</p>
 <p><a class="btn" href="badkamer.skp" download>Download badkamer.skp</a></p>
 <h3>Zo gebruik je het</h3>
 <ol class="steps">
@@ -727,6 +729,30 @@ p=put('Ligbad','1,90 × 0,80 m, midden onder het raam.',[0.34,2.24,0,0.80],'S',0
   [[0,0.34],[2.24,2.58]].forEach(function(r){var w=r[1]-r[0],x=(r[0]+r[1])/2;
     marbleUV(B(w,0.58,0.8,x,0,0.4,marbleWallMat,g),0.60,0.60); marbleUV(B(w,0.03,0.8,x,0.58,0.4,marbleWallMat,g),0.60,0.60);});
   addLabel(g,'Plankje','0,34 × 0,80 m',0.17,0.8,0.4); addLabel(g,'Plankje','0,34 × 0,80 m',2.41,0.8,0.4);})();
+showerB({floor:[1.58,2.58,0.80,2.34],drain:[2.49,2.54,0.9,2.24],fix:[2.08,2.34,'N'],tap:[2.58,1.5,'W'],glass:[[1.58,1.40,1.58,2.34]],tiles:[[2.574,1.57,0.012,1.54,2.6],[2.08,2.334,1.0,0.012,2.6]],info:'1,00 × 1,54 m. Direct tegen het bad, glaswand van 0,94 m, opening van 0,60 m aan de kant van het raam. Regendouche op de aangebouwde dichte wand naar de droger, thermostaatkraan op de oostwand bij de ingang. Badzijde en plankje waterdicht betegelen.',dim:'1,00 × 1,54 m'});
+p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m. Droger tegen de dichte douchewand, wasmachine naast het toilet.',[1.98,2.58,2.42,3.62],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p,true);
+p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.56,3.16],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.56,3.16],'E',2.0); mirrorB(p,1.6,1.05,1.85);
+
+
+// ---------- Indeling a2 (knop A2): zoals A, bad ingebouwd met plateau aan het voeteneind
+lay('a2','A2 · Zoals A, ingebouwd bad met plateau','Zoals A, maar het bad zit ingebouwd in een marmeren ombouw, met aan het voeteneind een plateau van 0,80 × 0,80 m voor alle spullen. Langs de oostwand: toilet, wasmachine, droger, dichte wand en inloopdouche met de opening naar het raam. Wastafel aan de westwand. Geen kast.',
+  [['x',2.38,1.58,W,0.08,'-']]);
+p=put('Ligbad','1,70 × 0,70 m, ingebouwd in een marmeren ombouw onder het raam. Kraan aan het voeteneind, bij het plateau.',[0.80,2.50,0.05,0.75],'S',0,0.8,'1,70 × 0,70 m'); bathB(p,-1);
+(function(){var g=item('Ombouw en plateau','Marmeren ombouw rond het bad, hoogte 0,61 m. Aan het voeteneind een plateau van 0,80 × 0,80 m voor shampoo, kaarsen en handdoeken.',0);
+  function slab(x0,x1,z0,z1){var w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2;
+    marbleUV(B(w,0.58,d,x,0,z,marbleWallMat,g),0.60,0.60); marbleUV(B(w,0.03,d,x,0.58,z,marbleWallMat,g),0.60,0.60);}
+  slab(0,0.80,0,0.80);          // plateau aan het voeteneind
+  slab(0.80,2.58,0,0.05);       // rand achter het bad, onder het raam
+  slab(0.80,2.58,0.75,0.80);    // voorkant
+  slab(2.50,2.58,0.05,0.75);    // rand aan het hoofdeinde
+  // spullen op het plateau
+  var t=0.61;
+  [[0.12,0.12,0.03,0.20,M.white],[0.20,0.10,0.028,0.16,M.towelB],[0.27,0.13,0.025,0.12,M.chrome]].forEach(function(f){
+    lc(f[2],f[2],f[3],16,0,f[3]/2,0,f[4],sub(g,wx(f[0]),t,wz(f[1])));});
+  lc(0.045,0.045,0.08,20,0,0.04,0,M.white,sub(g,wx(0.62),t,wz(0.15)));                       // kaars
+  [0,1,2].forEach(function(k){lc(0.06,0.06,0.32,14,0,0.06,0,(k%2?M.towelB:M.towelA),sub(g,wx(0.40),t+(k===2?0.1:0),wz(0.48+(k===2?0.06:k*0.12))),'x');});   // opgerolde handdoeken
+  addLabel(g,'Plateau','0,80 × 0,80 m',0.40,0.95,0.40);})();
 showerB({floor:[1.58,2.58,0.80,2.34],drain:[2.49,2.54,0.9,2.24],fix:[2.08,2.34,'N'],tap:[2.58,1.5,'W'],glass:[[1.58,1.40,1.58,2.34]],tiles:[[2.574,1.57,0.012,1.54,2.6],[2.08,2.334,1.0,0.012,2.6]],info:'1,00 × 1,54 m. Direct tegen het bad, glaswand van 0,94 m, opening van 0,60 m aan de kant van het raam. Regendouche op de aangebouwde dichte wand naar de droger, thermostaatkraan op de oostwand bij de ingang. Badzijde en plankje waterdicht betegelen.',dim:'1,00 × 1,54 m'});
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m. Droger tegen de dichte douchewand, wasmachine naast het toilet.',[1.98,2.58,2.42,3.62],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p,true);
 p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.56,3.16],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
