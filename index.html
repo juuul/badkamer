@@ -598,7 +598,10 @@ var p;
   addLabel(g,'Afzuiging','Ø 12,5 cm',W-0.05,2.4,3.80);})();
 // ---------- Design radiatoren naast de deur (alle indelingen)
 p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de muurverdikking, naast de deur.',[0.175,0.255,3.30,3.90],'E',0,2.0,'0,60 × 1,80 m'); radB(p,1.8); 
-p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Aan de zuidwand, naast de deur.',[0.25,0.85,4.69,4.77],'N',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
+p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Aan de zuidwand, 17,5 cm van de deur, zodat de doorgang vrij blijft.',[0.35,0.95,4.69,4.77],'N',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
+(function(){var g=item('Lichtknop','Lichtschakelaar op 1,05 m hoogte, op de zuidwand direct naast de deur. De deur draait naar de gang, dus de knop zit nooit achter de deur.',0);
+  B(0.08,0.08,0.012,0.26,1.01,4.764,M.white,g); B(0.03,0.04,0.008,0.26,1.03,4.754,M.white,g);
+  addLabel(g,'Lichtknop','1,05 m hoog',0.26,1.25,4.76);})();
 // ---------- Indeling d (knop E): bad langs de oostwand
 lay('d','E · Bad langs de oostwand','Bad langs de oostwand, inloopdouche in de westhoek, ingang aan de raamkant. Wasmachine en droger iets opgeschoven naar het toilet.',
   [['x',1.44,0,1.00,0.08,'-']]);
