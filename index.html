@@ -714,8 +714,8 @@ p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 
 p=put('Spiegel','1,20 m breed, verlichting erboven.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85);
 
 // ---------- Indeling nz (knop D): natte zone, bad en douche samen achter één glaswand onder het raam
-lay('nz','D · Natte zone onder het raam','Bad en douche samen in één natte zone over de hele breedte, achter één heldere glaswand. Bad van 1,90 m onder het raam, douchehoek van 0,68 m in de oosthoek. Ingang in het midden met een glazen schuifdeur, helder glas voor het bad en voor de douche. Lange afvoergoot langs het glas. De rest van de badkamer blijft droog.',
-  []);
+lay('nz','D · Natte zone onder het raam','Bad en douche samen in één natte zone over de hele breedte, achter één heldere glaswand. Bad van 1,90 m onder het raam, douchehoek van 0,68 m in de oosthoek. Ingang in het midden met een glazen schuifdeur, helder glas voor het bad en voor de douche. Lange afvoergoot langs het glas. Tegen de raammuur, tussen bad en oostmuur, een betegeld muurtje met een nis voor de spulletjes. De rest van de badkamer blijft droog.',
+  [['x',0.075,1.90,2.58,0.15,'+',[{a:2.00,b:2.48,y0:0.95,y1:1.55}]]]);
 p=put('Ligbad','1,90 × 0,75 m, onder het raam in de natte zone. Instappen vanaf de douchevloer.',[0,1.90,0,0.75],'S',0,0.8,'1,90 × 0,75 m'); bathB(p,-1);
 showerB({floor:[0,2.58,0,1.40],drain:[0.10,2.48,1.30,1.35],fix:[2.58,1.00,'W'],tap:[2.58,0.50,'W'],rod:-0.27,clear:true,glass:[[0,1.40,0.90,1.40],[1.68,1.40,2.58,1.40]],tiles:[[2.574,0.70,0.012,1.40,2.6],[2.11,0.006,0.94,0.012,2.6],[0.82,0.006,1.64,0.012,0.70],[0.006,0.70,0.012,1.40,2.6]],info:'Natte zone 2,58 × 1,40 m. Douchehoek van 0,68 m in de oosthoek. De regendouche hangt verder naar voren, boven de loopruimte, zodat je ongeveer 0,90 m ruimte om je heen hebt. Ingang van 0,78 m in het midden, tegenover de vrije gang, met een glazen schuifdeur van 0,82 m die naar links achter het glas voor het bad schuift. Vaste heldere glaswanden van 0,90 m voor het bad en voor de douche, zodat de douche niet naar buiten spat en zodat het daglicht van het raam de kamer in valt. Lange afvoergoot langs het glas. Regendouche en thermostaatkraan op de oostwand.',dim:'2,58 × 1,40 m'});
 (function(){var g=items[items.length-1];   // glazen schuifdeur in de ingang, schuift naar links achter het glas voor het bad
@@ -723,6 +723,12 @@ showerB({floor:[0,2.58,0,1.40],drain:[0.10,2.48,1.30,1.35],fix:[2.58,1.00,'W'],t
   B(0.02,0.35,0.02,1.62,0.9,1.40,M.chrome,g); B(0.02,0.35,0.02,1.62,0.9,1.44,M.chrome,g);
   B(1.72,0.02,0.03,0.86,1.98,1.43,M.chrome,g);   // rail
 })();
+(function(){var g=item('Muurtje met nis','Betegeld muurtje tegen de raammuur, tussen het bad en de oostmuur: 0,68 m breed, 0,15 m diep, tot het plafond. Nis van 0,48 × 0,60 m vanaf 0,95 m hoogte, met een marmeren plankje in het midden. Voor shampoo, zeep en andere spulletjes.',0);
+  marbleUV(B(0.48,0.02,0.15,2.24,1.24,0.075,marbleWallMat,g),0.60,0.60);   // plankje
+  marbleUV(B(0.48,0.015,0.15,2.24,0.95,0.075,marbleWallMat,g),0.60,0.60);  // bodem nis
+  [[2.08,0.965,0.03,0.18,M.white],[2.16,0.965,0.028,0.15,M.towelB],[2.38,1.26,0.025,0.12,M.chrome],[2.30,1.26,0.03,0.16,M.white]].forEach(function(f){
+    lc(f[2],f[2],f[3],16,0,f[3]/2,0,f[4],sub(g,wx(f[0]),f[1],wz(0.07)));});
+  addLabel(g,'Nis','0,48 × 0,60 m',2.24,1.75,0.10);})();
 (function(){var g=item('Stabilisatiestang','Ronde rvs stang van 2,58 m over de hele breedte, van muur tot muur bovenop beide glaswanden. Houdt beide losse glaseinden bij de ingang stevig.',0);
   B(2.58,0.02,0.025,1.29,1.98,1.40,M.chrome,g); addLabel(g,'Stang','2,58 m',1.29,2.15,1.40);})();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Op de oostwand, tussen de natte zone en de wasmachine.',[2.50,2.58,1.52,2.12],'W',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
@@ -825,7 +831,7 @@ function buildWalls(h){
   wall('z',-T/2,-TN,L+T,T,h,[{a:4.08,b:4.75,y0:0,y1:2.1}],'+');              // west, met deur
   wall('z',0.0875,3.175,4.77,0.175,h,[{a:4.08,b:4.75,y0:0,y1:2.1}],null);      // muurverdikking: 17,5 cm dik, 1,595 m vanaf de zuidmuur, deur van 0,67 m erin
   wall('z',W+T/2,-TN,L+T,T,h,[],'-');                                           // oost
-  LAY[curLay].walls.forEach(function(w){wall(w[0],w[1],w[2],w[3],w[4],h,null,null,showerWallMat,w[5]);});
+  LAY[curLay].walls.forEach(function(w){wall(w[0],w[1],w[2],w[3],w[4],h,w[6]||null,null,showerWallMat,w[5]);});   // w[6]: openingen, bv. een nis
   (LAY[curLay].tiles||[]).forEach(function(a){   // tegels aan de binnenkant van de douche: [midden x, midden z, breed, diep, max. hoogte, begin-hoogte]
     var y0=a[5]||0, hh=Math.min(a[4],h-y0); if(hh<=0)return; marbleUV(B(a[2],hh,a[3],a[0],y0,a[1],showerWallMat,walls),0.60,0.60); });
 }
