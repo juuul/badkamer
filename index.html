@@ -167,14 +167,14 @@ body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de m
 </div></div>
 <section class="blk" id="indelingen"><h2>De tien indelingen</h2><div class="cards">
 <div class="cardx"><h3>A · Bad midden onder het raam</h3><p>Gemetselde plankjes naast het bad, inloopdouche, wasmachine en droger naast elkaar.</p><button data-go="b">Toon A</button></div>
-<div class="cardx"><h3>B · E met bad en douche omgewisseld</h3><p>Bad langs de westwand, inloopdouche in de oosthoek onder het raam, regendouche uit de aangebouwde zijwand, wastafel tegen de muurverdikking.</p><button data-go="e">Toon B</button></div>
+<div class="cardx"><h3>B · E met bad en douche omgewisseld</h3><p>Bad langs de westwand, inloopdouche in de oosthoek onder het raam, regendouche uit de aangebouwde zijwand, wastafel aan de westwand.</p><button data-go="e">Toon B</button></div>
 <div class="cardx"><h3>C1 · Zoals B, douche met schuifdeur</h3><p>Dichte douche van 0,94 m breed, precies naast het raam. Vaste glaswand en een glazen schuifdeur aan de badkant. Geen draairuimte nodig.</p><button data-go="c1">Toon C1</button></div>
 <div class="cardx"><h3>C2 · Zoals B, douche met draaideur</h3><p>Dichte douche van 0,94 m breed, helemaal van glas. Draaideur aan de voorkant, naar de wasmachine. Meer licht, grote radiator op de oostwand.</p><button data-go="c2">Toon C2</button></div>
 <div class="cardx"><h3>C3 · Zoals C2, deur aan de muur met stang</h3><p>Pendeldeur met scharnieren aan de oostmuur, zodat de deur niet op het glas rust. Stabilisatiestang over de voorkant voor een stevige glazen hoek.</p><button data-go="c3">Toon C3</button></div>
 <div class="cardx"><h3>C4 · Zoals C3, stenen muurtje met deur</h3><p>Gemetseld muurtje van 0,24 m in de hoek. De deur hangt aan het muurtje en draait naar buiten. Geen stang nodig, radiator van 0,50 m.</p><button data-go="c4">Toon C4</button></div>
 <div class="cardx"><h3>C5 · Zoals C4, muurtje tegen de oostmuur</h3><p>Gemetseld muurtje tegen de oostmuur met de scharnieren erin. De deur draait naar de badkant, weg van de radiator. Stang op de losse glazen hoek.</p><button data-go="c5">Toon C5</button></div>
 <div class="cardx"><h3>D · Natte zone onder het raam</h3><p>Bad en douche samen achter één heldere glaswand onder het raam. Ingang aan de badkant, vast glas voor de douche. Het water blijft op één plek.</p><button data-go="nz">Toon D</button></div>
-<div class="cardx"><h3>E · Bad langs de oostwand</h3><p>Inloopdouche in de westhoek, douche van 1,00 m breed, wastafel tegen de muurverdikking, glazen wand tussen bad en wasmachine.</p><button data-go="d">Toon E</button></div>
+<div class="cardx"><h3>E · Bad langs de oostwand</h3><p>Inloopdouche in de westhoek, douche van 1,00 m breed, wastafel aan de westwand, glazen wand tussen bad en wasmachine.</p><button data-go="d">Toon E</button></div>
 <div class="cardx"><h3>F · Gestapeld, douche met deur</h3><p>Bad dwars onder het raam, wasmachine met droger erop in de hoek, douche met deur naast het toilet, aluminium wand en handdoekradiator.</p><button data-go="n">Toon F</button></div>
 </div></section>
 <section class="blk" id="sketchup"><h2>SketchUp-bestand</h2>
@@ -569,15 +569,15 @@ function buildWindow(h){
   B(x1-x0,0.03,0.12,cx,sill,-0.06,M.white,raam);   // vensterbank: in de nis, steekt niet de kamer in
 }
 
-var deur=item('Deur','ca. 0,90 × 2,10 m. Draait naar de gang. Zet hem aan of uit met de knop Deur. Tik op de deur om hem te openen of te sluiten.');
+var deur=item('Deur','0,67 × 2,10 m, in de muurverdikking. Draait naar de gang. Zet hem aan of uit met de knop Deur. Tik op de deur om hem te openen of te sluiten.');
 var pivot=new THREE.Group(); pivot.position.set(wx(-T/2),0,wz(4.75)); deur.add(pivot);
 (function(){
-  var leaf=new THREE.Mesh(new THREE.BoxGeometry(0.04,2.1,0.9),M.doorLeaf); leaf.position.set(0,1.05,-0.45); leaf.castShadow=true; leaf.receiveShadow=true; pivot.add(leaf);
-  var h=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.12,12),M.chrome); h.rotation.z=Math.PI/2; h.position.set(0,1.0,-0.82); pivot.add(h);
-  var l1=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.014,0.12),M.chrome); l1.position.set(0.055,1.0,-0.78); pivot.add(l1);
+  var leaf=new THREE.Mesh(new THREE.BoxGeometry(0.04,2.1,0.67),M.doorLeaf); leaf.position.set(0,1.05,-0.335); leaf.castShadow=true; leaf.receiveShadow=true; pivot.add(leaf);
+  var h=new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.014,0.12,12),M.chrome); h.rotation.z=Math.PI/2; h.position.set(0,1.0,-0.60); pivot.add(h);
+  var l1=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.014,0.12),M.chrome); l1.position.set(0.055,1.0,-0.56); pivot.add(l1);
   var l2=l1.clone(); l2.position.x=-0.055; pivot.add(l2);
 })();
-B(T,0.012,0.9,-T/2,0,4.30,M.stone,deur);
+B(T+0.175,0.012,0.67,(0.175-T)/2,0,4.415,M.stone,deur);
 
 // Hoge design radiator: horizontale buizen tussen twee verticale koppelstukken
 function radB(p,h){
@@ -595,7 +595,7 @@ var p;
   lc(0.055,0.055,0.018,28,0,0,0,M.dark,sub(g,wx(W-0.01),2.25,wz(3.80)),'x');
   addLabel(g,'Afzuiging','Ø 12,5 cm',W-0.05,2.4,3.80);})();
 // ---------- Design radiatoren naast de deur (alle indelingen)
-p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Aan de westwand, voor de muurverdikking.',[0,0.08,1.62,2.22],'E',0,2.0,'0,60 × 1,80 m'); radB(p,1.8); p.parent.userData.hideIn='e c1 c2 c3 c4 c5 nz';
+p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de muurverdikking, naast de deur.',[0.175,0.255,3.30,3.90],'E',0,2.0,'0,60 × 1,80 m'); radB(p,1.8); 
 p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Aan de zuidwand, naast de deur.',[0.25,0.85,4.69,4.77],'N',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
 // ---------- Indeling d (knop E): bad langs de oostwand
 lay('d','E · Bad langs de oostwand','Bad langs de oostwand, inloopdouche in de westhoek, ingang aan de raamkant. Wasmachine en droger iets opgeschoven naar het toilet.',
@@ -608,8 +608,8 @@ p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op
 (function(){var g=item('Glazen wand','0,80 m breed, 2,00 m hoog. Tussen het bad en de wasmachine.',0);
   var m=B(0.80,2.0,0.01,2.18,0,1.95,M.glass,g); m.castShadow=false; B(0.80,0.02,0.03,2.18,1.98,1.95,M.chrome,g);
   addLabel(g,'Glazen wand','0,80 m',2.18,1.5,1.95);})();
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.56,3.16],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.56,3.16],'E',2.0); mirrorB(p,1.6,1.05,1.85);
 
 // ---------- Indeling E (knop B): kopie van E met bad en douche omgewisseld
 lay('e','B · E met bad en douche omgewisseld','Zoals E, maar het bad ligt nu langs de westwand en de inloopdouche staat in de oosthoek onder het raam, ingang aan de raamkant. Wasmachine en droger schuiven 0,20 m op naar het toilet. Handdoekradiator op de dichte douchewand.',
@@ -620,8 +620,8 @@ showerB({floor:[1.58,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.08,1.40,'N'],
   B(1.00,0.02,0.025,2.08,1.98,0.70,M.chrome,g); addLabel(g,'Stang','1,00 m',2.08,2.15,0.70);})();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Midden op de dichte douchewand, aan de kant van de wasmachine.',[1.78,2.38,1.52,1.60],'N',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,20 m breed, verlichting erboven.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85);
 
 // ---------- Indeling C1: zoals B, douche dicht met een schuifdeur aan de badkant
 lay('c1','C1 · Zoals B, douche met schuifdeur','Zoals B, maar de douche is dicht. Douche van 0,94 m breed, precies in het muurstuk naast het raam. Vaste glaswand bij het raam en een glazen schuifdeur aan de kant van het bad. Handdoekradiator op de dichte douchewand.',
@@ -635,8 +635,8 @@ showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.11,1.40,'N'],
 })();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Midden op de dichte douchewand, aan de kant van de wasmachine.',[1.81,2.41,1.52,1.60],'N',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,20 m breed, verlichting erboven.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85);
 
 // ---------- Indeling C2: zoals B, douche dicht met een draaideur aan de voorkant
 lay('c2','C2 · Zoals B, douche met draaideur','Zoals B, maar de douche is dicht en helemaal van glas. Douche van 0,94 m breed naast het raam. Glaswand aan de badkant, voorkant van glas met een draaideur naar de wasmachine. Geen gemetselde wand: meer licht. Grote design radiator op de oostwand.',
@@ -651,8 +651,8 @@ showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.58,0.60,'W'],
 })();
 p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de oostwand tussen douche en wasmachine, buiten de draaicirkel van de deur. Ook om handdoeken aan te hangen.',[2.50,2.58,1.52,2.12],'W',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,20 m breed, verlichting erboven.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85);
 
 // ---------- Indeling C3: zoals C2, deur aan de muurkant (pendeldeur) en stabilisatiestang
 lay('c3','C3 · Zoals C2, deur aan de muur met stang','Zoals C2, maar de douchedeur hangt met scharnieren aan de oostmuur en draait naar binnen en naar buiten (pendeldeur). Zo rust de deur niet op het glas. Een stabilisatiestang over de voorkant houdt de glazen hoek stevig. Grote design radiator op de oostwand.',
@@ -668,8 +668,8 @@ showerB({floor:[1.64,2.58,0,1.40],drain:[2.49,2.54,0.1,1.3],fix:[2.58,0.60,'W'],
   B(0.94,0.02,0.025,2.11,1.98,1.40,M.chrome,g); addLabel(g,'Stang','0,94 m',2.11,2.15,1.40);})();
 p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de oostwand tussen douche en wasmachine. De deur draait vooral naar binnen open, dus de radiator zit niet in de weg.',[2.50,2.58,1.52,2.12],'W',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,20 m breed, verlichting erboven.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85);
 
 // ---------- Indeling C4: zoals C3, maar een stenen muurtje in de hoek met de deur eraan
 lay('c4','C4 · Zoals C3, stenen muurtje met deur','Zoals C3, maar in de hoek van de douche staat een gemetseld muurtje van 0,24 m. De deur hangt aan het muurtje en draait naar buiten, weg van de radiator. Het muurtje houdt de glaswand stevig, dus geen stang nodig. Design radiator van 0,50 m op de oostwand.',
@@ -685,8 +685,8 @@ showerB({floor:[1.64,2.58,0,1.35],drain:[2.49,2.54,0.1,1.25],fix:[2.58,0.60,'W']
   addLabel(g,'Muurtje','0,24 m',1.76,2.15,1.40);})();
 p=put('Design radiator','0,50 × 1,80 m, hoog design model, 0,08 m diep. Op de oostwand tussen douche en wasmachine, net buiten de draaicirkel van de deur.',[2.50,2.58,1.71,2.21],'W',0,2.0,'0,50 × 1,80 m'); radB(p,1.8);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.22,3.42],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,20 m breed, verlichting erboven.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85);
 
 // ---------- Indeling C5: stenen muurtje tegen de oostmuur, deur hangt aan het muurtje
 lay('c5','C5 · Zoals C4, muurtje tegen de oostmuur','Zoals C4, maar het gemetselde muurtje staat tegen de oostmuur. De deur hangt aan het muurtje en draait naar buiten, naar de kant van het bad, weg van de radiator. Een stang houdt de losse glazen hoek stevig. Design radiator van 0,60 m op de oostwand.',
@@ -704,8 +704,8 @@ showerB({floor:[1.64,2.58,0,1.35],drain:[2.49,2.54,0.1,1.25],fix:[2.58,0.60,'W']
   B(0.70,0.02,0.025,1.99,1.98,1.40,M.chrome,g); addLabel(g,'Stang','0,70 m',1.99,2.15,1.40);})();
 p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de oostwand tussen het muurtje en de wasmachine. De deur draait de andere kant op.',[2.50,2.58,1.52,2.12],'W',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,20 m breed, verlichting erboven.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85);
 
 // ---------- Indeling nz (knop D): natte zone, bad en douche samen achter één glaswand onder het raam
 lay('nz','D · Natte zone onder het raam','Bad en douche samen in één natte zone over de hele breedte, achter één heldere glaswand. Bad van 1,70 m onder het raam, douche van 0,88 m in de oosthoek. Ingang aan de badkant, zodat er vast glas voor de douche staat. Lange afvoergoot langs het glas. De rest van de badkamer blijft droog.',
@@ -716,8 +716,8 @@ showerB({floor:[0,2.58,0,1.40],drain:[0.10,2.48,1.30,1.35],fix:[2.58,0.45,'W'],t
   B(0.78,0.02,0.025,0.39,1.98,1.40,M.chrome,g); addLabel(g,'Stang','0,78 m',0.39,2.15,1.40);})();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Op de westwand, direct naast de ingang van de natte zone.',[0,0.08,1.52,2.12],'E',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.22,3.42],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,00 × 0,50 m, één kom, 2 trekladers, blad op 0,85 m.',[0,0.50,2.16,3.16],'E',0,1.1,'1,00 × 0,50 m'); vanityB(p,1);
+p=put('Spiegel','1,00 m breed, verlichting erboven.',[0,0.50,2.16,3.16],'E',2.0); mirrorB(p,1.0,1.05,1.85);
 
 // ---------- Indeling b (knop A)
 lay('b','A · Bad midden onder het raam','Bad midden onder het raam. Langs de oostwand: toilet, wasmachine, droger, dichte wand en inloopdouche met de opening naar het raam. Wastafel aan de westwand. Geen kast.',
@@ -729,8 +729,8 @@ p=put('Ligbad','1,90 × 0,80 m, midden onder het raam.',[0.34,2.24,0,0.80],'S',0
   addLabel(g,'Plankje','0,34 × 0,80 m',0.17,0.8,0.4); addLabel(g,'Plankje','0,34 × 0,80 m',2.41,0.8,0.4);})();
 showerB({floor:[1.58,2.58,0.80,2.34],drain:[2.49,2.54,0.9,2.24],fix:[2.08,2.34,'N'],tap:[2.58,1.5,'W'],glass:[[1.58,1.40,1.58,2.34]],tiles:[[2.574,1.57,0.012,1.54,2.6],[2.08,2.334,1.0,0.012,2.6]],info:'1,00 × 1,54 m. Direct tegen het bad, glaswand van 0,94 m, opening van 0,60 m aan de kant van het raam. Regendouche op de aangebouwde dichte wand naar de droger, thermostaatkraan op de oostwand bij de ingang. Badzijde en plankje waterdicht betegelen.',dim:'1,00 × 1,54 m'});
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m. Droger tegen de dichte douchewand, wasmachine naast het toilet.',[1.98,2.58,2.42,3.62],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p,true);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.56,3.16],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.56,3.16],'E',2.0); mirrorB(p,1.6,1.05,1.85);
 
 // ---------- Indeling n (knop F): wens van Juliaan
 lay('n','F · Gestapeld, douche met deur','Bad onder het raam. Wasmachine met droger erop in de hoek. Douche met deur en twee dichte zijwanden naast het toilet, wastafel ertegenover. Geen kast.',
@@ -752,8 +752,8 @@ showerB({floor:[1.58,2.58,2.04,3.56],drain:[2.49,2.54,2.14,3.46],fix:[2.58,2.8,'
   B(0.02,0.35,0.02,1.56,0.9,2.88,M.chrome,g); B(0.02,0.35,0.02,1.60,0.9,2.88,M.chrome,g);
 })();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Midden op de dichte douchewand, tegenover de wasmachine.',[1.78,2.38,1.88,1.96],'N',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
-p=put('Wastafelmeubel','1,50 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Tegen de muurverdikking naast de deur.',[0.175,0.675,2.32,3.82],'E',0,1.1,'1,50 × 0,50 m'); vanityB(p,2);
-p=put('Spiegel','1,50 m breed, verlichting erboven. Op de muurverdikking.',[0.175,0.675,2.32,3.82],'E',2.0); mirrorB(p,1.5,1.05,1.85);
+p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.56,3.16],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.56,3.16],'E',2.0); mirrorB(p,1.6,1.05,1.85);
 
 // ---------- Douchglas volgt de muurhoogte
 var showerGlass=[], showerRails=[];
@@ -788,8 +788,8 @@ function buildWalls(h){
   while(walls.children.length)walls.remove(walls.children[0]);
   wall('x',-TN/2,-TN,W+T,TN,h,h>0.75?[{a:0.04,b:1.64,y0:0.70,y1:2.1}]:[],'+');   // noord, met raam
   wall('x',L+T/2,-TN,W+T,T,h,[],'-');                                           // zuid
-  wall('z',-T/2,-TN,L+T,T,h,[{a:3.85,b:4.75,y0:0,y1:2.1}],'+');              // west, met deur
-  wall('z',0.0875,2.29,3.85,0.175,h,[],null);                                   // muurverdikking links van de deur: 17,5 cm dik, 1,56 m lang
+  wall('z',-T/2,-TN,L+T,T,h,[{a:4.08,b:4.75,y0:0,y1:2.1}],'+');              // west, met deur
+  wall('z',0.0875,3.175,4.77,0.175,h,[{a:4.08,b:4.75,y0:0,y1:2.1}],null);      // muurverdikking: 17,5 cm dik, 1,595 m vanaf de zuidmuur, deur van 0,67 m erin
   wall('z',W+T/2,-TN,L+T,T,h,[],'-');                                           // oost
   LAY[curLay].walls.forEach(function(w){wall(w[0],w[1],w[2],w[3],w[4],h,null,null,showerWallMat,w[5]);});
   (LAY[curLay].tiles||[]).forEach(function(a){   // tegels aan de binnenkant van de douche: [midden x, midden z, breed, diep, max. hoogte, begin-hoogte]
@@ -809,7 +809,7 @@ var dims=new THREE.Group(); scene.add(dims);
   line([wx(0),z0],[wx(W),z0]); line([wx(0),z0-0.08],[wx(0),z0+0.08]); line([wx(W),z0-0.08],[wx(W),z0+0.08]);
   line([x0,wz(0)],[x0,wz(L)]); line([x0-0.08,wz(0)],[x0+0.08,wz(0)]); line([x0-0.08,wz(L)],[x0+0.08,wz(L)]);
   function dl(t,x,z){var d=document.createElement('div');d.className='tag dim';d.textContent=t;labelsEl.appendChild(d);labels.push({el:d,pos:new THREE.Vector3(x,0.05,z),minH:0,kind:'dim',lay:'all'});}
-  dl('2,58 m',0,z0); dl('4,77 m',x0,0); dl('1,56 × 0,175 m',wx(0.0875),wz(3.07));   // muurverdikking
+  dl('2,58 m',0,z0); dl('4,77 m',x0,0); dl('1,595 × 0,175 m, met deur',wx(0.0875),wz(3.62));   // muurverdikking
 })();
 
 // ---------- Toestand en knoppen
