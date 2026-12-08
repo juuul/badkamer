@@ -168,7 +168,7 @@ body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de m
 </div></div>
 <section class="blk" id="indelingen"><h2>De elf indelingen</h2><div class="cards">
 <div class="cardx"><h3>A · Bad midden onder het raam</h3><p>Gemetselde plankjes naast het bad, inloopdouche, wasmachine en droger naast elkaar.</p><button data-go="b">Toon A</button></div>
-<div class="cardx"><h3>A2 · Zoals A, ingebouwd bad met plateau</h3><p>Marmeren ombouw onder het raam. Bad van 1,90 m, aan het voeteneind een plateau van 0,60 × 0,82 m voor alle spullen.</p><button data-go="a2">Toon A2</button></div>
+<div class="cardx"><h3>A2 · Zoals A, regendouche op de oostmuur</h3><p>Zoals A, maar de regendouche hangt op de oostmuur en sproeit naar het glas. Kraan vooraan bij de ingang.</p><button data-go="a2">Toon A2</button></div>
 <div class="cardx"><h3>B · Natte zone onder het raam</h3><p>Bad en douche samen achter één heldere glaswand onder het raam. Helder glas met een schuifdeur in het midden. Het water blijft op één plek.</p><button data-go="nz">Toon B</button></div>
 <div class="cardx"><h3>C · Dichte douche, muurtje tegen de oostmuur</h3><p>Gemetseld muurtje tegen de oostmuur met de scharnieren erin. De deur draait naar de badkant, weg van de radiator. Stang op de losse glazen hoek.</p><button data-go="c5">Toon C</button></div>
 <div class="cardx"><h3>C1 · Zoals D, douche met schuifdeur</h3><p>Dichte douche van 0,94 m breed, precies naast het raam. Vaste glaswand en een glazen schuifdeur aan de badkant. Geen draairuimte nodig.</p><button data-go="c1">Toon C1</button></div>
@@ -753,24 +753,15 @@ p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 
 p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.56,3.16],'E',2.0); mirrorB(p,1.6,1.05,1.85);
 
 
-// ---------- Indeling a2 (knop A2): zoals A, bad ingebouwd met plateau aan het voeteneind
-lay('a2','A2 · Zoals A, ingebouwd bad met plateau','Zoals A, maar het bad van 1,90 m zit ingebouwd in een marmeren ombouw, met aan het voeteneind een plateau van 0,60 × 0,82 m voor alle spullen. Langs de oostwand: toilet, wasmachine, droger, dichte wand en inloopdouche met de opening naar het raam. Wastafel aan de westwand. Geen kast.',
+// ---------- Indeling a2 (knop A2): zoals A, regendouche op de oostmuur
+lay('a2','A2 · Zoals A, regendouche op de oostmuur','Zoals A, maar de regendouche hangt op de oostmuur en sproeit naar de glaswand. De thermostaatkraan zit vooraan bij de ingang. Langs de oostwand: toilet, wasmachine, droger, dichte wand en inloopdouche met de opening naar het raam. Wastafel aan de westwand. Geen kast.',
   [['x',2.38,1.58,W,0.08,'-']]);
-p=put('Ligbad','1,90 × 0,80 m, ingebouwd in een marmeren ombouw onder het raam. Kraan aan het voeteneind, bij het plateau.',[0.08,1.98,0,0.80],'S',0,0.8,'1,90 × 0,80 m'); bathB(p,1);
-(function(){var g=item('Ombouw en plateau','Marmeren ombouw rond het bad, hoogte 0,61 m. Aan het voeteneind een plateau van 0,60 × 0,82 m voor shampoo, kaarsen en handdoeken.',0);
-  function slab(x0,x1,z0,z1){var w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2;
-    marbleUV(B(w,0.58,d,x,0,z,marbleWallMat,g),0.60,0.60); marbleUV(B(w,0.03,d,x,0.58,z,marbleWallMat,g),0.60,0.60);}
-  slab(1.98,2.58,0,0.82);       // plateau aan het voeteneind, oostkant
-  slab(0,1.98,0.80,0.82);       // voorkant
-  slab(0,0.08,0,0.80);          // rand aan het hoofdeinde, westkant
-  // spullen op het plateau
-  var t=0.61;
-  [[2.46,0.12,0.03,0.20,M.white],[2.38,0.10,0.028,0.16,M.towelB],[2.31,0.13,0.025,0.12,M.chrome]].forEach(function(f){
-    lc(f[2],f[2],f[3],16,0,f[3]/2,0,f[4],sub(g,wx(f[0]),t,wz(f[1])));});
-  lc(0.045,0.045,0.08,20,0,0.04,0,M.white,sub(g,wx(2.12),t,wz(0.15)));                       // kaars
-  [0,1,2].forEach(function(k){lc(0.06,0.06,0.32,14,0,0.06,0,(k%2?M.towelB:M.towelA),sub(g,wx(2.28),t+(k===2?0.1:0),wz(0.50+(k===2?0.06:k*0.12))),'x');});   // opgerolde handdoeken
-  addLabel(g,'Plateau','0,60 × 0,82 m',2.28,0.95,0.41);})();
-showerB({floor:[1.58,2.58,0.82,2.34],drain:[2.49,2.54,0.92,2.24],fix:[2.08,2.34,'N'],tap:[2.58,1.5,'W'],glass:[[1.58,1.42,1.58,2.34]],tiles:[[2.574,1.58,0.012,1.52,2.6],[2.08,2.334,1.0,0.012,2.6]],info:'1,00 × 1,54 m. Direct tegen het bad, glaswand van 0,94 m, opening van 0,60 m aan de kant van het raam. Regendouche op de aangebouwde dichte wand naar de droger, thermostaatkraan op de oostwand bij de ingang. Badzijde en plankje waterdicht betegelen.',dim:'1,00 × 1,54 m'});
+p=put('Ligbad','1,90 × 0,80 m, midden onder het raam.',[0.34,2.24,0,0.80],'S',0,0.8,'1,90 × 0,80 m'); bathB(p,-1);
+(function(){var g=item('Gemetselde planchetten','Links en rechts van het bad, 0,34 × 0,80 m, hoogte 0,61 m. Van marmer, ook het blad (plateau) erop.',0);
+  [[0,0.34],[2.24,2.58]].forEach(function(r){var w=r[1]-r[0],x=(r[0]+r[1])/2;
+    marbleUV(B(w,0.58,0.8,x,0,0.4,marbleWallMat,g),0.60,0.60); marbleUV(B(w,0.03,0.8,x,0.58,0.4,marbleWallMat,g),0.60,0.60);});
+  addLabel(g,'Plankje','0,34 × 0,80 m',0.17,0.8,0.4); addLabel(g,'Plankje','0,34 × 0,80 m',2.41,0.8,0.4);})();
+showerB({floor:[1.58,2.58,0.80,2.34],drain:[2.49,2.54,0.9,2.24],fix:[2.58,1.62,'W'],tap:[2.58,1.05,'W'],rod:0.27,glass:[[1.58,1.40,1.58,2.34]],tiles:[[2.574,1.57,0.012,1.54,2.6],[2.08,2.334,1.0,0.012,2.6]],info:'1,00 × 1,54 m. Direct tegen het bad, glaswand van 0,94 m, opening van 0,60 m aan de kant van het raam. Regendouche op de oostmuur, midden in de douche, sproeit naar de glaswand. Thermostaatkraan en glijstang op de oostmuur vooraan bij de ingang, zodat je de kraan opendraait zonder nat te worden. Badzijde en plankje waterdicht betegelen.',dim:'1,00 × 1,54 m'});
 p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m. Droger tegen de dichte douchewand, wasmachine naast het toilet.',[1.98,2.58,2.42,3.62],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p,true);
 p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.56,3.16],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
 p=put('Spiegel','1,60 m breed, verlichting erboven.',[0,0.50,1.56,3.16],'E',2.0); mirrorB(p,1.6,1.05,1.85);

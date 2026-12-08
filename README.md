@@ -13,7 +13,7 @@ Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt v
 ## Indelingen
 
 - **A**: bad midden onder het raam met marmeren plankjes, inloopdouche, wasmachine en droger naast elkaar.
-- **A2**: zoals A, maar het bad zit ingebouwd in een marmeren ombouw met een plateau aan het voeteneind.
+- **A2**: zoals A, maar de regendouche hangt op de oostmuur en de kraan vooraan bij de ingang.
 - **B**: natte zone, bad en douche samen achter helder glas onder het raam, schuifdeur in het midden en een nis voor shampoo.
 - **C**: dichte douche van 0,94 m naast het raam, stenen muurtje tegen de oostmuur met de deur eraan.
 - **C1**: zoals D, dichte douche met schuifdeur.
