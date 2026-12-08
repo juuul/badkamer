@@ -743,7 +743,7 @@ p=put('Spiegel','1,40 m breed, verlichting erboven.',[0,0.50,1.76,3.16],'E',2.0)
 
 // ---------- Indeling nu (knop Nu): de huidige badkamer, naar de oude plattegrond en foto's
 lay('nu','Nu · Huidige badkamer','De badkamer zoals hij nu is, naar de oude plattegrond en foto\'s (maten bij benadering). Bad langs de westwand onder het raam met een betegeld plateau ernaast. Langs de oostwand: wasmachine en droger onder een blad, twee wastafels, een kolom met open plankjes en het toilet. Inloopdouche in de zuidwesthoek, opening aan de noordkant.',
-  [['z',0.955,2.60,3.73,0.09,'-'],['x',2.64,0.61,1.00,0.08,'+'],['x',3.69,0.175,1.00,0.08,'-'],['z',2.36,2.80,3.60,0.44,''],['x',2.81,2.02,2.14,0.02,''],['x',3.59,2.02,2.14,0.02,'']]);
+  [['z',1.15,2.60,3.73,0.09,'-'],['x',2.64,0.61,1.195,0.08,'+'],['x',3.69,0.175,1.195,0.08,'-'],['z',2.36,2.80,3.60,0.44,''],['x',2.81,2.02,2.14,0.02,''],['x',3.59,2.02,2.14,0.02,'']]);
 p=put('Ligbad','ca. 1,80 × 0,80 m, langs de westwand, tegen de raammuur. Ingebouwd en betegeld.',[0.17,0.97,0,1.80],'E',0,0.8,'1,80 × 0,80 m'); bathB(p,-1);
 (function(){var g=item('Plateau','Betegeld plateau langs het bad, ca. 0,17 m breed en 1,00 m hoog. Met de badkraan en plek voor flessen.',0);
   marbleUV(B(0.17,1.0,1.80,0.085,0,0.90,marbleWallMat,g),0.60,0.60); B(0.17,0.02,1.80,0.085,1.0,0.90,M.stone,g);
@@ -755,7 +755,7 @@ p=put('Spiegel','Grote spiegel boven de wastafels.',[2.08,2.58,1.24,2.80],'W',2.
 (function(){var g=item('Kast met open plankjes','Gemetselde kolom van ca. 0,56 × 0,80 m tot het plafond. Aan de westkant open plankjes, daarachter een dichte kast.',1.8);
   [0.30,0.65,1.00,1.35,1.70].forEach(function(y){B(0.12,0.02,0.80,2.08,y,3.20,M.white,g);});
   addLabel(g,'Kast','open plankjes',2.08,2.0,3.20);})();
-showerB({floor:[0,0.91,2.68,3.65],drain:[0.20,0.85,3.55,3.60],fix:[0.91,3.15,'W'],tap:[0.91,3.15,'W'],info:'ca. 0,90 × 0,97 m (achterin 0,74 m door de muurverdikking). Opening van ca. 0,60 m aan de noordkant. Kraan op de oostwand van de douche, afvoergoot achterin.',dim:'0,90 × 0,97 m'});
+showerB({floor:[0,1.105,2.68,3.65],drain:[0.20,1.05,3.55,3.60],fix:[1.105,3.15,'W'],tap:[1.105,3.15,'W'],info:'ca. 1,10 × 0,97 m (achterin 0,93 m door de muurverdikking). De achterwand steekt aan de achterkant 1,02 m uit de muur. Opening van ca. 0,60 m aan de noordkant. Kraan op de oostwand van de douche, afvoergoot achterin.',dim:'1,10 × 0,97 m'});
 
 // ---------- Indeling b (knop A)
 lay('b','A · Bad midden onder het raam','Bad midden onder het raam. Langs de oostwand: toilet, wasmachine, droger, dichte wand en inloopdouche met de opening naar het raam. Wastafel aan de westwand. Geen kast.',
@@ -884,6 +884,8 @@ var dims=new THREE.Group(); scene.add(dims);
   mline(1.66,0.80,1.66,1.40,0.05,'ingang 0,60 m','b');
   mline(0.97,1.0,1.98,1.0,0.05,'bad – blad 1,01 m','nu');   // Nu: loopruimte
   mline(0,2.62,0.61,2.62,0.05,'ingang 0,61 m','nu');
+  mline(0.175,3.80,1.195,3.80,0.05,'achterwand 1,02 m','nu');
+  mline(1.195,3.20,2.02,3.20,0.05,'douche – kast 0,83 m','nu');
 })();
 
 // ---------- Toestand en knoppen
