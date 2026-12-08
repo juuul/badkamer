@@ -838,7 +838,8 @@ var dims=new THREE.Group(); scene.add(dims);
 })();
 
 // ---------- Toestand en knoppen
-var st=Object.assign({h:1.3,dims:false,ceil:false,wc:false,door:false,aGlass:true,light:'neutraal',bright:'fel',spotB:'normaal',split:1.20,spots:true},saved.st||{}); st.wc=false;   // wc-muurtje start altijd uit
+var st=Object.assign({h:1.3,dims:false,ceil:false,wc:false,door:false,aGlass:true,light:'neutraal',bright:'zacht',spotB:'normaal',split:1.20,spots:true},saved.st||{}); st.wc=false;   // wc-muurtje start altijd uit
+if(!st.bz){st.bright='zacht';st.bz=true;}   // eenmalig: helderheid standaard zacht, ook bij eerder opgeslagen stand
 function setPressed(group,fn){Array.prototype.forEach.call(group.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',fn(b)?'true':'false');});}
 function hiddenIn(g){return (' '+(g.userData.hideIn||'')+' ').indexOf(' '+curLay+' ')>=0;}
 function inLay(k){return k==='all'||k===curLay;}
