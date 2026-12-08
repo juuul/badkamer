@@ -112,6 +112,7 @@ body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de m
   <div class="title">Badkamer<span>2,58 × 4,77 m · 12 m²</span></div>
   <div class="grp" role="group" aria-label="Indeling" id="gLay">
     <span class="lbl">Indeling</span>
+    <button data-l="nu" aria-pressed="false">Nu</button>
     <button data-l="b" aria-pressed="false">A</button>
     <button data-l="a2" aria-pressed="false">A2</button>
     <button data-l="nz" aria-pressed="false">B</button>
@@ -167,6 +168,7 @@ body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de m
 </aside>
 </div></div>
 <section class="blk" id="indelingen"><h2>De elf indelingen</h2><div class="cards">
+<div class="cardx"><h3>Nu · Huidige badkamer</h3><p>De badkamer zoals hij nu is: bad langs de westwand, wasmachine, droger en wastafels langs de oostwand, kleine inloopdouche in de zuidwesthoek.</p><button data-go="nu">Toon Nu</button></div>
 <div class="cardx"><h3>A · Bad midden onder het raam</h3><p>Gemetselde plankjes naast het bad, inloopdouche, wasmachine en droger naast elkaar.</p><button data-go="b">Toon A</button></div>
 <div class="cardx"><h3>A2 · Zoals A, regendouche op de oostmuur</h3><p>Zoals A, maar de regendouche hangt op een voorzetwandje tegen de oostmuur en sproeit naar het glas. Kraan vooraan bij de ingang, nis in de achterwand.</p><button data-go="a2">Toon A2</button></div>
 <div class="cardx"><h3>B · Natte zone onder het raam</h3><p>Bad en douche samen achter één heldere glaswand onder het raam. Helder glas met een schuifdeur in het midden. Het water blijft op één plek.</p><button data-go="nz">Toon B</button></div>
@@ -598,8 +600,8 @@ var p;
   lc(0.055,0.055,0.018,28,0,0,0,M.dark,sub(g,wx(W-0.01),2.25,wz(3.80)),'x');
   addLabel(g,'Afzuiging','Ø 12,5 cm',W-0.05,2.4,3.80);})();
 // ---------- Design radiatoren naast de deur (alle indelingen)
-p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de muurverdikking, naast de deur.',[0.175,0.255,3.30,3.90],'E',0,2.0,'0,60 × 1,80 m'); radB(p,1.8); 
-p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Aan de zuidwand, 17,5 cm van de deur, zodat de doorgang vrij blijft.',[0.35,0.95,4.69,4.77],'N',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
+p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de muurverdikking, naast de deur.',[0.175,0.255,3.30,3.90],'E',0,2.0,'0,60 × 1,80 m'); radB(p,1.8); items[items.length-1].userData.hideIn='nu';   // zit nu in de douche
+p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Aan de zuidwand, 17,5 cm van de deur, zodat de doorgang vrij blijft.',[0.35,0.95,4.69,4.77],'N',0,2.0,'0,60 × 1,80 m'); radB(p,1.8); items[items.length-1].userData.hideIn='nu';
 (function(){var g=item('Lichtknop','Lichtschakelaar op 1,05 m hoogte, op de zuidwand direct naast de deur. De deur draait naar de gang, dus de knop zit nooit achter de deur.',0);
   B(0.08,0.08,0.012,0.26,1.01,4.764,M.white,g); B(0.03,0.04,0.008,0.26,1.03,4.754,M.white,g);
   addLabel(g,'Lichtknop','1,05 m hoog',0.26,1.25,4.76);})();
@@ -739,6 +741,22 @@ p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op
 p=put('Wastafelmeubel','1,40 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Iets korter, zodat de glaswand verder de kamer in kan.',[0,0.50,1.76,3.16],'E',0,1.1,'1,40 × 0,50 m'); vanityB(p,2);
 p=put('Spiegel','1,40 m breed, verlichting erboven.',[0,0.50,1.76,3.16],'E',2.0); mirrorB(p,1.4,1.05,1.85);
 
+// ---------- Indeling nu (knop Nu): de huidige badkamer, naar de oude plattegrond en foto's
+lay('nu','Nu · Huidige badkamer','De badkamer zoals hij nu is, naar de oude plattegrond en foto\'s (maten bij benadering). Bad langs de westwand onder het raam met een betegeld plateau ernaast. Langs de oostwand: wasmachine en droger onder een blad, twee wastafels, een kolom met open plankjes en het toilet. Inloopdouche in de zuidwesthoek, opening aan de noordkant.',
+  [['z',0.955,2.60,3.73,0.09,'-'],['x',2.64,0.61,1.00,0.08,'+'],['x',3.69,0.175,1.00,0.08,'-'],['z',2.36,2.80,3.60,0.44,''],['x',2.81,2.02,2.14,0.02,''],['x',3.59,2.02,2.14,0.02,'']]);
+p=put('Ligbad','ca. 1,80 × 0,80 m, langs de westwand, tegen de raammuur. Ingebouwd en betegeld.',[0.17,0.97,0,1.80],'E',0,0.8,'1,80 × 0,80 m'); bathB(p,-1);
+(function(){var g=item('Plateau','Betegeld plateau langs het bad, ca. 0,17 m breed en 1,00 m hoog. Met de badkraan en plek voor flessen.',0);
+  marbleUV(B(0.17,1.0,1.80,0.085,0,0.90,marbleWallMat,g),0.60,0.60); B(0.17,0.02,1.80,0.085,1.0,0.90,M.stone,g);
+  addLabel(g,'Plateau','1,00 m hoog',0.085,1.2,0.90);})();
+p=put('Wasmachine en droger','ca. 1,22 × 0,60 m. Naast elkaar onder een donker stenen blad, tegen de raammuur.',[1.98,2.58,0.02,1.24],'W',0,1.2,'1,22 × 0,60 m');
+washerB(sub(p,-0.305,0,0.01),0.6,0.58,0.85); dryerB(sub(p,0.305,0,0.01),0.6,0.58,0.85); lb(1.22,0.03,0.6,0,0.86,0,M.dark,p);
+p=put('Wastafelmeubel','ca. 1,56 × 0,50 m, twee kommen, donker stenen blad.',[2.08,2.58,1.24,2.80],'W',0,1.1,'1,56 × 0,50 m'); vanityB(p,2);
+p=put('Spiegel','Grote spiegel boven de wastafels.',[2.08,2.58,1.24,2.80],'W',2.0); mirrorB(p,1.4,1.05,1.85);
+(function(){var g=item('Kast met open plankjes','Gemetselde kolom van ca. 0,56 × 0,80 m tot het plafond. Aan de westkant open plankjes, daarachter een dichte kast.',1.8);
+  [0.30,0.65,1.00,1.35,1.70].forEach(function(y){B(0.12,0.02,0.80,2.08,y,3.20,M.white,g);});
+  addLabel(g,'Kast','open plankjes',2.08,2.0,3.20);})();
+showerB({floor:[0,0.91,2.68,3.65],drain:[0.20,0.85,3.55,3.60],fix:[0.91,3.15,'W'],tap:[0.91,3.15,'W'],info:'ca. 0,90 × 0,97 m (achterin 0,74 m door de muurverdikking). Opening van ca. 0,60 m aan de noordkant. Kraan op de oostwand van de douche, afvoergoot achterin.',dim:'0,90 × 0,97 m'});
+
 // ---------- Indeling b (knop A)
 lay('b','A · Bad midden onder het raam','Bad midden onder het raam. Langs de oostwand: toilet, wasmachine, droger, dichte wand en inloopdouche met de opening naar het raam. Wastafel aan de westwand. Geen kast.',
   [['x',2.38,1.58,W,0.08,'-']]);
@@ -864,6 +882,8 @@ var dims=new THREE.Group(); scene.add(dims);
   mline(1.58,1.95,2.58,1.95,0.05,'breed 1,00 m','b');              // A: binnenmaten douche
   mline(2.35,0.80,2.35,2.34,0.05,'diep 1,54 m','b');
   mline(1.66,0.80,1.66,1.40,0.05,'ingang 0,60 m','b');
+  mline(0.97,1.0,1.98,1.0,0.05,'bad – blad 1,01 m','nu');   // Nu: loopruimte
+  mline(0,2.62,0.61,2.62,0.05,'ingang 0,61 m','nu');
 })();
 
 // ---------- Toestand en knoppen

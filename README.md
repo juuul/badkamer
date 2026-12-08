@@ -1,6 +1,6 @@
 # Badkamer 3D
 
-Interactieve 3D-plattegrond van de badkamer (2,58 × 4,77 m) met elf indelingen (A, A2, B, C, C1–C4, D, E, F). Live op juliaan.eu/badkamer/.
+Interactieve 3D-plattegrond van de badkamer (2,58 × 4,77 m) met de huidige badkamer (Nu) en elf indelingen (A, A2, B, C, C1–C4, D, E, F). Live op juliaan.eu/badkamer/.
 
 Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt van een CDN geladen.
 
@@ -13,6 +13,7 @@ Open `index.html` in een browser. Er is geen installatie nodig; three.js wordt v
 ## Indelingen
 
 - **A**: bad midden onder het raam met marmeren plankjes, inloopdouche, wasmachine en droger naast elkaar.
+- **Nu**: de huidige badkamer, naar de oude plattegrond en foto's (maten bij benadering).
 - **A2**: zoals A, maar de regendouche hangt op de oostmuur (op een voorzetwandje van 10 cm met thermostaat en leidingen, de steense buurmuur blijft heel) en de kraan vooraan bij de ingang. Douche 0,90 × 1,54 m met een nis in de achterwand.
 - **B**: natte zone, bad en douche samen achter helder glas onder het raam, schuifdeur in het midden en een nis voor shampoo.
 - **C**: dichte douche van 0,94 m naast het raam, stenen muurtje tegen de oostmuur met de deur eraan.
