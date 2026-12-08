@@ -66,7 +66,8 @@ footer{max-width:1100px;margin:0 auto;padding:24px 16px 40px;color:var(--muted);
 .tag b{font-weight:700;display:block}
 .tag i{display:none;font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
 body.show-dims .tag i{display:block}
-body.hide-names .tag.item{display:none!important}
+body.hide-names:not(.show-dims) .tag.item{display:none!important}
+body.hide-names .tag.item b{display:none}   /* namen uit, maten aan: alleen de maat */
 .tag.dim{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:700;font-variant-numeric:tabular-nums}
 #bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .title{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
@@ -808,7 +809,7 @@ var dims=new THREE.Group(); scene.add(dims);
   line([wx(0),z0],[wx(W),z0]); line([wx(0),z0-0.08],[wx(0),z0+0.08]); line([wx(W),z0-0.08],[wx(W),z0+0.08]);
   line([x0,wz(0)],[x0,wz(L)]); line([x0-0.08,wz(0)],[x0+0.08,wz(0)]); line([x0-0.08,wz(L)],[x0+0.08,wz(L)]);
   function dl(t,x,z){var d=document.createElement('div');d.className='tag dim';d.textContent=t;labelsEl.appendChild(d);labels.push({el:d,pos:new THREE.Vector3(x,0.05,z),minH:0,kind:'dim',lay:'all'});}
-  dl('2,58 m',0,z0); dl('4,77 m',x0,0);
+  dl('2,58 m',0,z0); dl('4,77 m',x0,0); dl('1,56 × 0,175 m',wx(0.0875),wz(3.07));   // muurverdikking
 })();
 
 // ---------- Toestand en knoppen
