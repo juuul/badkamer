@@ -917,7 +917,7 @@ controls.addEventListener('end',saveState);
 function view(v){
   var asp=stage.clientWidth/Math.max(1,stage.clientHeight), k=asp<0.8?1.45:1;
   if(v==='3d'){ st.h=1.3; st.ceil=false; apply(); go([-5.0*k,5.4*k,3.9*k],[0.2,0.3,0],40); }
-  if(v==='top'){ go([0,(asp<0.8?10.5:9),0.05],[0,0,0],40); }
+  if(v==='top'){ var d=Math.max(5.2,8.6/asp)/(2*Math.tan(20*Math.PI/180)); go([0.05,d,0],[0,0,0],40); }   // 90 graden gedraaid: raam rechts, lange kant horizontaal
   if(v==='door'){ st.h=2.33; apply(); go([-0.45,1.65,2.15],[0.1,1.0,-2.4],65); }
   setPressed(document.getElementById('gView'),function(b){return b.dataset.v===v;});
 }
