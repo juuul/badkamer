@@ -502,15 +502,31 @@ function wmKastB(p){
   lb(w-0.04,0.025,d-0.02,0,1.76,0.01,M.wood2,p);
   for(var k=0;k<3;k++)lc(0.06,0.06,d-0.1,14,-0.18+k*0.18,1.845,0.02,(k%2?M.towelB:M.towelA),p,'z');
 }
-// Wasmachine en droger naast elkaar onder een werkblad, plank erboven
+// Wastoren: witte kast om de machines, met lade en wasmandkast eronder. Naast elkaar (n=2) of gestapeld (stack)
+function jasB(p,n,base,stack){
+  var w=p.userData.w,d=p.userData.d,tw=w/n,top=stack?1.80:base+0.02+0.85+0.03,W=0.56;
+  for(var i=0;i<=n;i++)lb(0.02,top,d,-w/2+i*tw+(i==0?0.01:(i==n?-0.01:0)),0,0,M.white,p);
+  lb(w,top,0.015,0,0,-d/2+0.0075,M.white,p);
+  lb(w,0.03,d,0,top-0.03,0,M.white,p);
+  for(var j=0;j<n;j++){
+    var cx=-w/2+tw*(j+0.5);
+    if(base>0){
+      lb(tw-0.04,0.02,d-0.02,cx,base,0.01,M.white,p);
+      lb(tw-0.04,0.13,0.02,cx,base-0.14,d/2-0.01,M.white,p);
+      lb(0.2,0.015,0.02,cx,base-0.085,d/2+0.01,M.chrome,p);
+      lb(tw-0.04,base-0.17,0.02,cx,0.02,d/2-0.01,M.white,p);
+      lb(0.2,0.015,0.02,cx,base-0.25,d/2+0.01,M.chrome,p);
+    }
+  }
+  return top;
+}
+// Wasmachine en droger naast elkaar in een wastoren, manden erbovenop
 function washRowB(p,swap){
-  var w=p.userData.w,d=p.userData.d,k=swap?-1:1;
-  washerB(sub(p,-k*w/4,0,0.01),0.6,0.58,0.85);
-  dryerB(sub(p,k*w/4,0,0.01),0.6,0.58,0.85);
-  lb(w,0.03,d,0,0.86,0,M.wood,p);
-  lb(w,0.025,0.3,0,1.55,-d/2+0.15,M.wood2,p);
-  basketB(sub(p,-w/4,1.575,-d/2+0.15),0.4,0.26,0.25);
-  basketB(sub(p,w/4,1.575,-d/2+0.15),0.4,0.26,0.25);
+  var w=p.userData.w,d=p.userData.d,k=swap?-1:1,base=0.60,top=jasB(p,2,base);
+  washerB(sub(p,-k*w/4,base+0.02,0.01),0.56,0.58,0.85);
+  dryerB(sub(p,k*w/4,base+0.02,0.01),0.56,0.58,0.85);
+  basketB(sub(p,-w/4,top,-d/2+0.15),0.4,0.26,0.25);
+  basketB(sub(p,w/4,top,-d/2+0.15),0.4,0.26,0.25);
 }
 // Nis in een douchewand: ax = richting van de wand, face = voorvlak, dir = diepte-richting (+1/-1), a0..a1 langs de wand
 function nicheB(ax,face,dir,a0,a1,y0,y1,dep){
@@ -640,7 +656,7 @@ showerB({floor:[0,1.00,0,1.40],drain:[0.04,0.09,0.1,1.3],fix:[0.40,1.40,'N'],tap
 nicheB('x',1.40,1,0.06,0.30,0.90,1.50,0.10);
 (function(){var g=item('Stabilisatiestang','Ronde rvs stang van 1,00 m, van het losse eind van de glaswand naar de westmuur. Houdt de glaswand stevig.',0);
   B(1.00,0.02,0.025,0.50,1.98,0.70,M.chrome,g); addLabel(g,'Stang','1,00 m',0.50,2.15,0.70);})();
-p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.00,3.20],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
+p=put('Wasmachine en droger','1,20 × 0,60 m, hoogte 1,50 m. Wastoren: wit kastje om de machines met een lade en een wasmandkast eronder, manden erbovenop.',[1.98,2.58,2.00,3.20],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
 (function(){var g=item('Glazen wand','0,80 m breed, 2,00 m hoog. Tussen het bad en de wasmachine.',0);
   var m=B(0.80,2.0,0.01,2.18,0,1.95,M.glass,g); m.castShadow=false; B(0.80,0.02,0.03,2.18,1.98,1.95,M.chrome,g);
   addLabel(g,'Glazen wand','0,80 m',2.18,1.5,1.95);})();
@@ -656,7 +672,7 @@ nicheB('x',1.40,1,2.26,2.54,0.90,1.50,0.10);
 (function(){var g=item('Stabilisatiestang','Ronde rvs stang van 1,00 m, van het losse eind van de glaswand naar de oostmuur. Houdt de glaswand stevig.',0);
   B(1.00,0.02,0.025,2.08,1.98,0.70,M.chrome,g); addLabel(g,'Stang','1,00 m',2.08,2.15,0.70);})();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Midden op de dichte douchewand, aan de kant van de wasmachine.',[1.78,2.38,1.55,1.63],'N',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
-p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
+p=put('Wasmachine en droger','1,20 × 0,60 m, hoogte 1,50 m. Wastoren: wit kastje om de machines met een lade en een wasmandkast eronder, manden erbovenop.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
 p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
 p=put('Spiegelkast','1,20 m breed, 0,13 m diep, met spiegeldeuren. Licht erboven en eronder. Opbergruimte voor de spullen bij de wastafel.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85,true);
 
@@ -672,7 +688,7 @@ nicheB('x',1.40,1,2.28,2.54,0.90,1.50,0.10);
   B(0.02,0.35,0.02,1.605,0.9,1.33,M.chrome,g); B(0.02,0.35,0.02,1.645,0.9,1.33,M.chrome,g);
 })();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Midden op de dichte douchewand, aan de kant van de wasmachine.',[1.81,2.41,1.55,1.63],'N',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
-p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
+p=put('Wasmachine en droger','1,20 × 0,60 m, hoogte 1,50 m. Wastoren: wit kastje om de machines met een lade en een wasmandkast eronder, manden erbovenop.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
 p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
 p=put('Spiegelkast','1,20 m breed, 0,13 m diep, met spiegeldeuren. Licht erboven en eronder. Opbergruimte voor de spullen bij de wastafel.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85,true);
 
@@ -693,7 +709,7 @@ nicheB('z',2.48,1,0.12,0.42,0.90,1.50,0.10);
 (function(){var g=item('Stabilisatiestang','Ronde rvs stang van 0,70 m, van de losse glazen hoek naar het muurtje, boven de deur. Houdt de glaswand stevig.',0);
   B(0.70,0.02,0.025,1.99,1.98,1.40,M.chrome,g); addLabel(g,'Stang','0,70 m',1.99,2.15,1.40);})();
 p=put('Design radiator','0,60 × 1,80 m, hoog design model, 0,08 m diep. Op de oostwand tussen het muurtje en de wasmachine. De deur draait de andere kant op.',[2.50,2.58,1.52,2.12],'W',0,2.0,'0,60 × 1,80 m'); radB(p,1.8);
-p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
+p=put('Wasmachine en droger','1,20 × 0,60 m, hoogte 1,50 m. Wastoren: wit kastje om de machines met een lade en een wasmandkast eronder, manden erbovenop.',[1.98,2.58,2.20,3.40],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
 p=put('Wastafelmeubel','1,20 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.96,3.16],'E',0,1.1,'1,20 × 0,50 m'); vanityB(p,2);
 p=put('Spiegelkast','1,20 m breed, 0,13 m diep, met spiegeldeuren. Licht erboven en eronder. Opbergruimte voor de spullen bij de wastafel.',[0,0.50,1.96,3.16],'E',2.0); mirrorB(p,1.2,1.05,1.85,true);
 
@@ -719,7 +735,7 @@ showerB({floor:[0,2.58,0,1.55],drain:[0.10,2.48,1.45,1.50],fix:[2.08,0.15,'S'],c
 (function(){var g=item('Stabilisatiestang','Ronde rvs stang van 2,58 m over de hele breedte, van muur tot muur bovenop beide glaswanden. Houdt beide losse glaseinden bij de ingang stevig.',0);
   B(2.58,0.02,0.025,1.29,1.98,1.55,M.chrome,g); addLabel(g,'Stang','2,58 m',1.29,2.15,1.55);})();
 p=put('Handdoekradiator','0,60 × 1,80 m, vanaf de vloer. Op de oostwand, tussen de natte zone en de wasmachine.',[2.50,2.58,1.62,2.22],'W',0,2.0,'0,60 × 1,80 m'); handB(p,1.8,0);
-p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m, plank met manden erboven.',[1.98,2.58,2.26,3.46],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
+p=put('Wasmachine en droger','1,20 × 0,60 m, hoogte 1,50 m. Wastoren: wit kastje om de machines met een lade en een wasmandkast eronder, manden erbovenop.',[1.98,2.58,2.26,3.46],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p);
 p=put('Wastafelmeubel','1,40 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m. Iets korter, zodat de glaswand verder de kamer in kan.',[0,0.50,1.76,3.16],'E',0,1.1,'1,40 × 0,50 m'); vanityB(p,2);
 p=put('Spiegelkast','1,40 m breed, 0,13 m diep, met spiegeldeuren. Licht erboven en eronder. Opbergruimte voor de spullen bij de wastafel.',[0,0.50,1.76,3.16],'E',2.0); mirrorB(p,1.4,1.05,1.85,true);
 
@@ -749,7 +765,7 @@ p=put('Ligbad','1,90 × 0,80 m, midden onder het raam.',[0.34,2.24,0,0.80],'S',0
   addLabel(g,'Plankje','0,34 × 0,80 m',0.17,0.8,0.4); addLabel(g,'Plankje','0,34 × 0,80 m',2.41,0.8,0.4);})();
 showerB({floor:[1.58,2.58,0.80,2.34],drain:[2.49,2.54,0.9,2.24],fix:[2.08,2.34,'N'],tap:[2.30,2.34,'N'],glass:[[1.58,1.50,1.58,2.34]],tiles:[[2.574,1.57,0.012,1.54,2.6]],info:'1,00 × 1,54 m. Direct tegen het bad, glaswand van 0,84 m, opening van 0,70 m aan de kant van het raam. Regendouche en thermostaatkraan op de aangebouwde dichte wand naar de droger. Zo hoeft er niets in de steense buurmuur. Nis in de achterwand. Badzijde en plankje waterdicht betegelen.',dim:'1,00 × 1,54 m'});
 nicheB('x',2.34,1,1.66,1.96,0.90,1.50,0.10);
-p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m. Droger tegen de dichte douchewand, wasmachine naast het toilet.',[1.98,2.58,2.49,3.69],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p,true);
+p=put('Wasmachine en droger','1,20 × 0,60 m, hoogte 1,50 m. Wastoren met lade en wasmandkast eronder. Droger tegen de dichte douchewand, wasmachine naast het toilet.',[1.98,2.58,2.49,3.69],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p,true);
 p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.56,3.16],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
 p=put('Spiegelkast','1,60 m breed, 0,13 m diep, met spiegeldeuren. Licht erboven en eronder. Opbergruimte voor de spullen bij de wastafel.',[0,0.50,1.56,3.16],'E',2.0); mirrorB(p,1.6,1.05,1.85,true);
 
@@ -774,7 +790,7 @@ showerB({floor:[1.58,2.48,0.80,2.34],drain:[2.39,2.44,0.9,2.24],fix:[2.48,1.90,'
    [2.06,1.525,0.035,0.06,M.wood2],[2.20,1.525,0.03,0.12,M.white]].forEach(function(f){
     lc(f[2],f[2],f[3],16,0,f[3]/2,0,f[4],sub(g,wx(f[0]),f[1],wz(2.40)));});
   addLabel(g,'Nis','0,48 × 1,20 m',2.08,1.95,2.32);})();
-p=put('Wasmachine en droger','1,20 × 0,60 m. Naast elkaar onder een werkblad op 0,88 m. Droger tegen de dichte douchewand, wasmachine naast het toilet.',[1.98,2.58,2.49,3.69],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p,true);
+p=put('Wasmachine en droger','1,20 × 0,60 m, hoogte 1,50 m. Wastoren met lade en wasmandkast eronder. Droger tegen de dichte douchewand, wasmachine naast het toilet.',[1.98,2.58,2.49,3.69],'W',0,1.85,'1,20 × 0,60 m'); washRowB(p,true);
 p=put('Wastafelmeubel','1,60 × 0,50 m, twee kommen, 4 trekladers, blad op 0,85 m.',[0,0.50,1.56,3.16],'E',0,1.1,'1,60 × 0,50 m'); vanityB(p,2);
 p=put('Spiegelkast','1,60 m breed, 0,13 m diep, met spiegeldeuren. Licht erboven en eronder. Opbergruimte voor de spullen bij de wastafel.',[0,0.50,1.56,3.16],'E',2.0); mirrorB(p,1.6,1.05,1.85,true);
 
@@ -782,8 +798,8 @@ p=put('Spiegelkast','1,60 m breed, 0,13 m diep, met spiegeldeuren. Licht erboven
 lay('n','F · Gestapeld, douche met deur','Bad onder het raam. Wasmachine met droger erop in de hoek. Douche met deur en twee dichte zijwanden naast het toilet, wastafel ertegenover. Geen kast.',
   [['x',2.0,1.58,W,0.08,'+'],['x',3.6,1.58,W,0.08,'-'],['z',2.53,2.04,3.56,0.10,'-',[{a:3.06,b:3.40,y0:0.90,y1:1.50}]]]);
 p=put('Ligbad','1,90 × 0,80 m, dwars onder het raam.',[0,1.90,0,0.80],'S',0,0.8,'1,90 × 0,80 m'); bathB(p,-1);
-p=put('Wasmachine + droger','0,60 × 0,60 m, hoogte ca. 1,77 m. Wasmachine onder, droger erop, met een uittrekblad ertussen (hier half uitgetrokken) om de was op te vouwen.',[1.98,2.58,0,0.60],'S',0,1.9,'0,60 × 0,60 m');
-washerB(sub(p,0,0,0),0.6,0.58,0.85); lb(0.6,0.07,0.58,0,0.85,0,M.dark,p); dryerB(sub(p,0,0.92,0),0.6,0.58,0.85);
+p=put('Wasmachine + droger','0,60 × 0,60 m, hoogte ca. 1,77 m. Wasmachine onder, droger erop, met een uittrekblad ertussen (hier half uitgetrokken) om de was op te vouwen. Omgeven door een witte wastoren-kast.',[1.98,2.58,0,0.60],'S',0,1.9,'0,60 × 0,60 m');
+jasB(p,1,0,true); washerB(sub(p,0,0,0),0.56,0.58,0.85); lb(0.56,0.07,0.58,0,0.85,0,M.dark,p); dryerB(sub(p,0,0.92,0),0.56,0.58,0.85);
 // Uittrekblad tussen wasmachine en droger (half uitgetrokken, met een opgevouwen handdoek)
 lb(0.56,0.02,0.35,0,0.87,0.465,M.wood2,p); lb(0.56,0.05,0.02,0,0.86,0.63,M.wood2,p); lb(0.2,0.015,0.015,0,0.878,0.65,M.chrome,p);
 lb(0.3,0.04,0.22,0,0.89,0.46,M.towelA,p);
