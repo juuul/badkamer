@@ -717,7 +717,7 @@ p=put('Spiegelkast','1,20 m breed, 0,13 m diep, met spiegeldeuren. Licht erboven
 lay('nz','B · Natte zone onder het raam','Bad en douche samen in één natte zone over de hele breedte, achter één heldere glaswand. Bad van 1,90 m onder het raam, douchehoek van 0,68 m in de oosthoek. Ingang in het midden met een glazen schuifdeur, helder glas voor het bad en voor de douche. Lange afvoergoot langs het glas. Tegen de raammuur, tussen bad en oostmuur, een betegeld muurtje met de thermostaatkraan en een nis voor de spulletjes. Regendouche uit het plafond. De rest van de badkamer blijft droog.',
   [['x',0.075,1.90,2.58,0.15,'+',[{a:2.22,b:2.50,y0:0.60,y1:1.80}]]]);
 p=put('Ligbad','1,90 × 0,80 m, onder het raam in de natte zone. Instappen vanaf de douchevloer.',[0,1.90,0,0.80],'S',0,0.8,'1,90 × 0,80 m'); bathB(p,-1);
-showerB({floor:[0,2.58,0,1.55],drain:[0.10,2.48,1.45,1.50],fix:[2.08,0.15,'S'],ceilHead:[2.20,1.05],tap:[2.08,0.15,'S'],rod:-0.14,clear:true,glass:[[0,1.55,0.90,1.55],[1.68,1.55,2.58,1.55]],tiles:[[1.897,0.075,0.006,0.15,2.6],[2.223,0.075,0.006,0.15,1.20,0.60],[2.497,0.075,0.006,0.15,1.20,0.60],[2.36,0.075,0.28,0.15,0.006,1.794],[2.574,0.775,0.012,1.55,2.6],[2.11,0.006,0.94,0.012,2.6],[0.82,0.006,1.64,0.012,0.70],[0.006,0.775,0.012,1.55,2.6]],info:'Natte zone 2,58 × 1,55 m. Douchehoek van 0,68 m in de oosthoek. De regendouche hangt verder naar voren, boven de loopruimte, zodat je ongeveer 0,90 m ruimte om je heen hebt. Ingang van 0,78 m in het midden, tegenover de vrije gang, met een glazen schuifdeur van 0,82 m die naar links achter het glas voor het bad schuift. Vaste heldere glaswanden van 0,90 m voor het bad en voor de douche, zodat de douche niet naar buiten spat en zodat het daglicht van het raam de kamer in valt. Lange afvoergoot langs het glas. Regendouche uit het plafond, boven de ruimte voor het bad. Thermostaatkraan en glijstang in het muurtje met de nis tegen de raammuur (leidingen daar goed isoleren). Niets in de steense buurmuur.',dim:'2,58 × 1,55 m'});
+showerB({floor:[0,2.58,0,1.55],drain:[0.10,2.48,1.45,1.50],fix:[2.08,0.15,'S'],ceilHead:[2.205,1.175],tap:[2.08,0.15,'S'],rod:-0.14,clear:true,glass:[[0,1.55,0.90,1.55],[1.68,1.55,2.58,1.55]],tiles:[[1.897,0.075,0.006,0.15,2.6],[2.223,0.075,0.006,0.15,1.20,0.60],[2.497,0.075,0.006,0.15,1.20,0.60],[2.36,0.075,0.28,0.15,0.006,1.794],[2.574,0.775,0.012,1.55,2.6],[2.11,0.006,0.94,0.012,2.6],[0.82,0.006,1.64,0.012,0.70],[0.006,0.775,0.012,1.55,2.6]],info:'Natte zone 2,58 × 1,55 m. Douchehoek van 0,68 m in de oosthoek. De regendouche hangt precies midden boven het vrije vierkant van 0,75 × 0,75 m (de oranje lijn): tussen de oostmuur, het glas en de badrand. Groter kan niet, want dan loop je tegen de badrand aan. Ingang van 0,78 m in het midden, tegenover de vrije gang, met een glazen schuifdeur van 0,82 m die naar links achter het glas voor het bad schuift. Vaste heldere glaswanden van 0,90 m voor het bad en voor de douche, zodat de douche niet naar buiten spat en zodat het daglicht van het raam de kamer in valt. Lange afvoergoot langs het glas. Regendouche uit het plafond, boven de ruimte voor het bad. Thermostaatkraan en glijstang in het muurtje met de nis tegen de raammuur (leidingen daar goed isoleren). Niets in de steense buurmuur.',dim:'2,58 × 1,55 m'});
 (function(){var g=lastShower;   // glazen schuifdeur in de ingang, schuift naar links achter het glas voor het bad
   var d=B(0.82,2.0,0.01,1.29,0,1.57,M.clearGlass,g); d.castShadow=false;
   B(0.02,0.35,0.02,1.62,0.9,1.55,M.chrome,g); B(0.02,0.35,0.02,1.62,0.9,1.59,M.chrome,g);
@@ -864,7 +864,7 @@ var ceiling=new THREE.Mesh(new THREE.BoxGeometry(W+2*T,0.04,L+T+TN),M.wall); cei
 var spotDiscs=SPOT_POS.map(function(q){var d=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.01,24),M.light); d.position.set(wx(q[0]),-0.025,wz(q[1])-ceiling.position.z); ceiling.add(d); return d;});
 
 // ---------- Maatlijnen
-var dims=new THREE.Group(); scene.add(dims);
+var dims=new THREE.Group(); scene.add(dims); var zoneG;
 (function(){
   var lm=new THREE.LineBasicMaterial({color:0x2f78c4});
   function line(a,b,y,lay){y=y||0.02;var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0],y,a[1]),new THREE.Vector3(b[0],y,b[1])]);var l=new THREE.Line(g,lm);l.userData.lay=lay;dims.add(l);}
@@ -876,6 +876,14 @@ var dims=new THREE.Group(); scene.add(dims);
   function mline(x1,z1,x2,z2,y,t,lay){var hx=(x1===x2)?0.06:0,hz=(z1===z2)?0.06:0;
     line([wx(x1),wz(z1)],[wx(x2),wz(z2)],y,lay); line([wx(x1)-hx,wz(z1)-hz],[wx(x1)+hx,wz(z1)+hz],y,lay); line([wx(x2)-hx,wz(z2)-hz],[wx(x2)+hx,wz(z2)+hz],y,lay);
     dl(t,wx((x1+x2)/2),wz((z1+z2)/2),y,lay);}
+  // vierkante lijn: vrije staanruimte onder de regendouche, altijd zichtbaar; de maten verschijnen bij Maten
+  var zm=new THREE.LineBasicMaterial({color:0xe8590c}), zones=new THREE.Group(); scene.add(zones); zoneG=zones;
+  function zone(x0,z0,x1,z1,lay){
+    var P=[[x0,z0],[x1,z0],[x1,z1],[x0,z1],[x0,z0]].map(function(q){return new THREE.Vector3(wx(q[0]),0.03,wz(q[1]));});
+    var l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),zm); l.userData.lay=lay; zones.add(l);
+    var a=(x1-x0).toFixed(2).replace('.',','), b=(z1-z0).toFixed(2).replace('.',',');
+    dl(a+' m',wx((x0+x1)/2),wz(z0),0.03,lay); dl(a+' m',wx((x0+x1)/2),wz(z1),0.03,lay); dl(b+' m',wx(x0),wz((z0+z1)/2),0.03,lay); dl(b+' m',wx(x1),wz((z0+z1)/2),0.03,lay);}
+  zone(1.83,0.80,2.58,1.55,'nz');
   dl('2,58 m',0,z0); dl('4,77 m',x0,0); dl('1,595 × 0,175 m, met deur',wx(0.0875),wz(3.62));   // muurverdikking
   mline(1.90,0.45,2.58,0.45,0.62,'bad – oostmuur 0,68 m','nz');   // D: ruimte naast het bad
   mline(0.95,0.80,0.95,1.55,0.05,'bad – glas 0,75 m','nz');       // D: loopruimte voor het bad
@@ -910,6 +918,7 @@ function apply(){
   wcw.visible=st.wc; pivot.visible=st.door; document.getElementById('tDoor').setAttribute('aria-pressed',st.door); document.getElementById('tWc').setAttribute('aria-pressed',st.wc);
   ceiling.visible=st.ceil&&st.h>=2.33;
   dims.visible=st.dims; dims.children.forEach(function(c){c.visible=!c.userData.lay||c.userData.lay===curLay;});
+  zoneG.children.forEach(function(c){c.visible=c.userData.lay===curLay;});
   document.body.classList.toggle('show-dims',st.dims);
   setPressed(document.getElementById('gWall'),function(b){return parseFloat(b.dataset.h)===st.h;});
   setPressed(document.getElementById('gLay'),function(b){return b.dataset.l===curLay;});
